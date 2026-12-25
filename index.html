@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4dc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Word Pairs · Dear Kids</title>
+<link rel="icon" type="image/png" href="https://dearkids.github.io/favicon.png">
+<link rel="apple-touch-icon" href="https://dearkids.github.io/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Noto+Sans+Tamil:wght@500;700&family=Noto+Sans+Telugu:wght@500;700&family=Noto+Sans+Kannada:wght@500;700&family=Noto+Sans+Malayalam:wght@500;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff4dc; --card:#fff; --ink:#33260f; --muted:#7c6a48; --line:#f0dfb8;
+  --pri:#b8400a; --ok:#1fa971; --bad:#e5484d; --r:20px;
+  --en:#2468d6; --hi:#c25500; --ta:#c42b62; --te:#0a7f71; --kn:#9a5c00; --ml:#23803a; --bn:#6a3fd6; --de:#4a5560; --fr:#a8327f;
+  --font:'Baloo 2','Noto Sans Devanagari','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Bengali',system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+  background:linear-gradient(180deg,#cdeefb 0,#fff4dc 260px) no-repeat,var(--bg)}
+button,a{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;padding:0}
+.app{max-width:520px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.hidden{display:none!important}
+
+.topnav{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.topnav .sp{flex:1}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 14px;border:2px solid var(--line);border-radius:24px;background:var(--card);font-size:16px;text-decoration:none;white-space:nowrap}
+.ibtn .em{font-size:24px;line-height:1}
+.ibtn.ico{padding:0;width:52px}
+.ibtn.dk{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff6b6b,#ffb347,#ffe066,#6ee08a,#5fb4ff,#a08cff) border-box;font-weight:700}
+.ibtn:active{transform:scale(.95)}
+@media (max-width:340px){.ibtn.dk .tx{display:none}.ibtn.dk{width:52px;padding:0}}
+.h1{font-size:26px;text-align:center;margin:0;font-weight:800;line-height:1.15}
+.sub{color:var(--muted);text-align:center;margin:0 0 8px;font-size:15px;line-height:1.25}
+
+/* home */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{position:relative;background:var(--card);border-radius:var(--r);padding:8px 4px;text-align:center;box-shadow:0 4px 0 rgba(120,80,0,.16);min-height:108px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.card:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(120,80,0,.16)}
+.card .em{font-size:44px;line-height:1.1}
+.card .tx{font-size:18px;font-weight:800;line-height:1.1}
+.card .sm{font-size:13px;color:#5c4b2b;line-height:1.15}
+.card .stars{position:absolute;top:3px;right:6px;font-size:11px;letter-spacing:-2px}
+.four .card{min-height:98px;justify-content:flex-start;padding-top:14px}.four .card .em{font-size:34px}.four .card .tx{font-size:14.5px}
+.a1{background:#ffd9d0}.a2{background:#ffe9a8}.a3{background:#cfeeff}.a4{background:#d5f3cf}.a5{background:#eadcff}.a6{background:#ffdcec}.a7{background:#cdf1ea}
+.seclab{font-weight:800;font-size:15px;color:var(--muted);margin:8px 4px 4px}
+.langsum{display:flex;align-items:center;gap:10px;width:100%;margin-top:12px;background:var(--card);border-radius:var(--r);padding:8px 14px;box-shadow:0 3px 0 var(--line);text-align:left}
+.langsum .em{font-size:30px}.langsum .t{font-weight:800;font-size:16px;line-height:1.1}.langsum .s{font-size:13px;color:var(--muted);line-height:1.3}
+
+/* languages */
+.lgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.ltile{position:relative;background:var(--card);border:3px solid var(--line);border-radius:var(--r);min-height:104px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ltile .ch{font-size:36px;font-weight:700;line-height:1.25}.ltile .nm{font-size:15px;font-weight:700;line-height:1.25}.ltile .tg{font-size:12px;color:var(--muted)}
+.ltile.on{border-color:var(--ok);background:#e9fbf2}
+.ltile.on::after{content:"✅";position:absolute;top:4px;right:6px;font-size:15px}
+
+.ctrl{display:flex;gap:8px;margin-top:10px}
+.pill{flex:1;min-height:48px;border-radius:24px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:16px;white-space:nowrap}
+.pill.pri{background:var(--pri);border-color:var(--pri);color:#fff;flex:1.6}
+
+.lvbar button.on,.chip.on{background:#33260f;color:#fff;border-color:#33260f}
+/* setup */
+.setbox{background:var(--card);border-radius:var(--r);padding:8px 12px 10px;margin-bottom:8px;box-shadow:0 3px 0 var(--line)}
+.setbox .lab{font-weight:800;color:var(--muted);font-size:14px;margin-bottom:4px}
+.rg{display:flex;flex-wrap:wrap;gap:6px}
+#suLang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}#suLang .chip{padding:0;font-size:11.5px;white-space:nowrap}
+.setbox .chip{min-height:44px}
+.chip{min-height:44px;padding:0 13px;border-radius:22px;background:#fff8e8;border:2px solid var(--line);font-weight:700;font-size:15px}
+.lvnote{margin:5px 2px 0;font-size:13px;color:var(--muted);line-height:1.25}
+.go{display:block;width:100%;min-height:54px;border-radius:18px;background:var(--ok);color:#fff;font-size:21px;font-weight:800;box-shadow:0 4px 0 #147a50}
+.go{background:#14804f}
+
+/* games */
+.lvbar{display:flex;gap:6px;margin-bottom:6px}
+.lvbar button{flex:1;min-height:44px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap}
+.phead{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.prog{flex:1;height:12px;border-radius:8px;background:#f1e2bd;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb020,#ff6b3d);transition:width .3s}
+.cnt{font-weight:800;font-size:15px;color:var(--muted)}
+.prompt{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:var(--r);box-shadow:0 3px 0 var(--line);padding:8px 10px;margin-bottom:10px;min-height:68px}
+.prompt .say{width:52px;height:52px;border-radius:16px;background:var(--pri);font-size:26px;flex:none}
+.prompt .pt{flex:1;font-size:22px;font-weight:800;line-height:1.2;min-width:0}
+.prompt .pt small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.prompt .pt.hid b{color:transparent;text-shadow:0 0 14px rgba(60,40,0,.55)}
+.prompt .pt i{display:none;font-style:normal;font-size:18px}.prompt .pt.hid i{display:inline}.prompt .pt.hid i+b,.prompt .pt.hid b:has(+i){display:none}
+.prompt .eye{width:44px;height:44px;border-radius:12px;background:#fff0cf;font-size:20px;flex:none}
+.opts{display:grid;gap:10px}
+.opt{position:relative;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:6px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:98px;min-width:0;border-bottom-width:7px;border-bottom-color:var(--c,var(--line))}
+.opt.words-only{min-height:80px;border-bottom-color:var(--line)}
+.opt .em{font-size:40px;line-height:1.1}
+.opt .nm{font-size:18px;font-weight:800;line-height:1.3;text-align:center;white-space:nowrap}
+.opt .nm.long{font-size:15px}
+.opt small{font-size:12px;color:var(--muted);font-weight:700;line-height:1.1}
+.opt.ok{border-color:var(--ok);background:#e2f9ee}.opt.bad{border-color:var(--bad);background:#ffe5e6;animation:shake .35s}
+.opt.blink{animation:blinkb .5s infinite alternate}
+.opt.gone{visibility:hidden}
+.seq .opt{flex:1;max-width:130px;min-height:92px;border-style:solid}
+.opt.q{border-style:dashed;border-color:var(--pri);background:#fff3e6;font-size:36px;font-weight:800;color:var(--pri)}
+.nextwrap{height:66px;margin-top:10px}
+@keyframes blinkb{from{box-shadow:0 0 0 0 #ffb020}to{box-shadow:0 0 0 6px rgba(255,176,32,.6)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:none}}
+.done{text-align:center;background:var(--card);border-radius:var(--r);padding:20px 14px;box-shadow:0 4px 0 var(--line)}
+.done .em{font-size:70px;line-height:1.1}.done .score{font-size:30px;font-weight:800}.done .starrow{font-size:42px;letter-spacing:4px}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:92px;opacity:0;pointer-events:none;transition:all .25s;z-index:5}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.msg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#33260f;color:#fff;border-radius:16px;padding:10px 16px;font-size:14px;z-index:6;width:max-content;max-width:90vw;text-align:center}
+@media (min-height:720px){.coach{height:80px}.mon{height:70px}.w{min-height:48px}.big .nm{font-size:30px}.card{min-height:124px}}
+ .opt.words-only{min-height:62px}.opt.words-only .nm{font-size:20px}.pool .opt.words-only .nm{font-size:17px}
+/* small phones: everything a little tighter, so no screen needs scrolling */
+@media (max-height:600px){.topnav{margin-bottom:4px}.h1{font-size:22px}.seclab{margin:4px 4px 2px}.card{min-height:98px}.four .card{min-height:88px;padding-top:10px}.langsum{margin-top:8px;padding:5px 12px}
+.setbox{padding:4px 10px 6px;margin-bottom:5px}.setbox .lab{margin-bottom:0;font-size:13px}.lvnote{margin-top:2px;font-size:12px}#suTitle{margin-bottom:2px!important}.chip{padding:0 10px;font-size:14px}.setbox .chip{min-height:40px}
+.go{min-height:46px;font-size:19px}.nextwrap{height:50px;margin-top:6px}.lvbar{margin-bottom:3px}.phead{margin-bottom:3px}.prompt{min-height:56px;padding:3px 8px;margin-bottom:6px}.prompt .say{width:46px;height:46px}.prompt .pt{font-size:19px}
+.opts{gap:6px!important}.opt{min-height:84px}.opt.words-only{min-height:52px}.seq{margin-bottom:7px}.seq .opt{min-height:78px}.track{margin-bottom:7px;padding:5px}.ls{height:62px}.spic{margin-bottom:3px;height:54px!important}.spic svg{height:52px}.slots{margin-bottom:9px}.slot{height:50px}.tiles{gap:7px}.tile{height:48px;min-width:50px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* word pairs */
+.pc{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);align-items:center}
+.side{min-width:0;height:104px;border-radius:18px;background:#d9ecff;border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;overflow:hidden}
+.side.b{background:#ffdcc9}.syn .side.b{background:#d9ecff}.syn .side{background:#d5f3cf!important}
+.side .em{font-size:38px;line-height:1.15}.side .nm{font-size:27px;font-weight:800;line-height:1.15;white-space:nowrap}
+.mid{text-align:center;font-size:24px;font-weight:800;color:var(--muted)}
+.rows{display:grid;gap:4px;margin-top:8px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);align-items:center;width:100%;height:var(--rh,34px);border-radius:12px;background:color-mix(in srgb,var(--lc) 11%,#fff);border:2px solid transparent}
+.lr .t{font-size:18px;font-weight:700;line-height:1.6;white-space:nowrap;overflow:hidden;text-align:center;min-width:0;padding:0 3px}
+.lr .g{font-size:11.5px;font-weight:700;color:var(--lc);line-height:1;text-align:center}
+.lr.now,.side.now{border-color:#33260f}
+.lens{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:8px}
+.lens .chip,#suLen .chip{padding:0;font-size:15px}
+#suLen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#suLang .chip{border-radius:14px}
+.lncnt{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin:2px 0 0}
+.qw{font-size:30px;font-weight:800;line-height:1.1}
+.prompt .pt .qh{display:block;font-size:17px;font-weight:700;line-height:1.25;color:var(--ink)}
+.prompt .qe{font-size:42px;line-height:1;flex:none}
+.opt .hw{font-size:15px;font-weight:700;line-height:1.25;color:#5c4b2b;white-space:nowrap}
+.opt.words-only .nm{font-size:23px}
+.opt .em{font-size:32px}
+@media (min-height:620px){.opt.words-only{min-height:76px}}
+@media (max-width:340px){#suLang .chip{font-size:10px}}
+.opts.row1 .opt{flex-direction:row;gap:12px;min-height:74px}.opts.row1 .opt .c{display:flex;flex-direction:column;align-items:center}
+.opts.row1 .nm{font-size:24px;line-height:1.15}
+.two{margin-bottom:10px}
+.tagline{text-align:center;font-size:17px;font-weight:800;margin:0 0 6px}
+.reveal .side{height:84px}.reveal .side .em{font-size:28px}.reveal .side .nm{font-size:24px}
+.dn .rows{margin:10px 0 0;text-align:left}
+@media (max-height:600px){.side{height:84px}.side .em{font-size:28px}.side .nm{font-size:24px}.lens{margin-bottom:5px}.lens .chip{min-height:40px}.rows{gap:3px;margin-top:5px}.reveal .side{height:56px}.reveal .side .em{display:none}.tagline{font-size:15px;margin-bottom:3px;line-height:1.2}.opts.row1 .opt{min-height:62px}.qw{font-size:25px}.prompt .pt .qh{font-size:15px}.ctrl{margin-top:6px}.prompt .qe{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="topnav">
+    <a class="ibtn ico" id="backBtn" href="https://dearkids.github.io/language.html" aria-label="Back" title="Back"><span class="em">⬅️</span></a>
+    <a class="ibtn ico" id="homeBtn" href="https://dearkids.github.io/" aria-label="Home" title="Home"><span class="em">🏠</span></a>
+    <span class="sp"></span>
+    <a class="ibtn dk" href="https://dearkids.github.io/"><span class="em">🌈</span><span class="tx">Dear Kids</span></a>
+    <button class="ibtn ico" id="soundBtn" type="button" aria-label="Sound on or off"><span class="em">🔊</span></button>
+  </nav>
+
+    <section id="s-home">
+    <h1 class="h1">🧲 Word Pairs</h1>
+    <div class="seclab">📖 Learn</div>
+    <div class="grid">
+      <button class="card a3" data-go="lopp"><span class="em">🌞🌙</span><span class="tx">Opposites</span><span class="sm">hot ↔ cold</span></button>
+      <button class="card a4" data-go="lsyn"><span class="em">🍏🍏</span><span class="tx">Similar words</span><span class="sm">big = large</span></button>
+    </div>
+    <div class="seclab">🎮 Play</div>
+    <div class="grid four">
+      <button class="card a5" data-go="opp"><span class="stars" data-st="opp"></span><span class="em">↔️</span><span class="tx">Find the opposite</span></button>
+      <button class="card a7" data-go="syn"><span class="stars" data-st="syn"></span><span class="em">🤝</span><span class="tx">Find the similar</span></button>
+      <button class="card a6" data-go="same"><span class="stars" data-st="same"></span><span class="em">⚖️</span><span class="tx">Similar or opposite?</span></button>
+      <button class="card a2" data-go="mix"><span class="stars" data-st="mix"></span><span class="em">🎲</span><span class="tx">Mix quiz</span></button>
+    </div>
+    <button class="langsum" data-go="langs"><span class="em">🌐</span><span><span class="t">Languages</span><br><span class="s" id="langSummary"></span></span><span style="margin-left:auto;font-size:20px">✏️</span></button>
+  </section>
+
+  <section id="s-langs" class="hidden">
+    <h2 class="h1">🌐 Languages</h2>
+    <p class="sub">Tap to turn a language on or off. English is always on.</p>
+    <div class="lgrid" id="lgrid"></div>
+    <button class="go" id="langsOk">✅ Done</button>
+  </section>
+
+  <section id="s-learn" class="hidden">
+    <div class="lens" id="lnLen" aria-label="Letters in the word"></div>
+    <div id="lnCard"></div>
+    <p class="lncnt" id="lnCnt"></p>
+    <div class="ctrl">
+      <button class="pill" id="lnPrev" aria-label="Before">⬅️</button>
+      <button class="pill pri" id="lnAuto">▶️ Play all</button>
+      <button class="pill" id="lnNext" aria-label="Next">➡️</button>
+    </div>
+  </section>
+
+  <section id="s-setup" class="hidden">
+    <h2 class="h1" id="suTitle" style="margin-bottom:8px"></h2>
+    <div class="setbox"><div class="lab">🔤 Letters in the word</div><div class="rg" id="suLen"></div></div>
+    <div class="setbox" id="suLangBox"><div class="lab">🌐 Helper language</div><div class="rg" id="suLang"></div></div>
+    <div class="setbox"><div class="lab">🎚️ Level</div><div class="rg" id="suLevel"></div><p class="lvnote" id="suNote"></p></div>
+    <div class="setbox"><div class="lab">❓ Questions</div><div class="rg" id="suCount"></div></div>
+    <button class="go" id="suGo">▶️ Start</button>
+  </section>
+
+  <section id="s-play" class="hidden">
+    <div class="lvbar" id="lvbar"></div>
+    <div class="phead"><div class="prog"><i id="prog"></i></div><div class="cnt" id="cnt"></div></div>
+    <div class="prompt" id="prompt"><button class="say" id="pSay" aria-label="Say again">🔊</button><div class="pt" id="pPt"></div><span class="qe" id="pEm"></span></div>
+    <div id="stage"></div>
+    <div class="nextwrap"><button class="go hidden" id="nextBtn">Next ➡️</button></div>
+  </section>
+
+  <section id="s-done" class="hidden">
+    <div class="done dn">
+      <div class="em" id="dEm"></div><div class="starrow" id="dStars"></div>
+      <div class="score" id="dScore"></div><div class="sub" id="dMsg"></div>
+      <div class="ctrl"><button class="pill pri" id="againBtn">🔁 Play again</button><button class="pill" id="doneHome">🧲 Menu</button></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[rnd(a.length)];
+const mod=(a,n)=>((a%n)+n)%n;
+const W={
+ en:{name:'English',tag:'English',speech:'en-IN',a:'A'},hi:{name:'हिन्दी',tag:'Hindi',speech:'hi-IN',a:'अ'},
+ ta:{name:'தமிழ்',tag:'Tamil',speech:'ta-IN',a:'அ'},te:{name:'తెలుగు',tag:'Telugu',speech:'te-IN',a:'అ'},
+ kn:{name:'ಕನ್ನಡ',tag:'Kannada',speech:'kn-IN',a:'ಅ'},ml:{name:'മലയാളം',tag:'Malayalam',speech:'ml-IN',a:'അ'},
+ bn:{name:'বাংলা',tag:'Bengali',speech:'bn-IN',a:'অ'},de:{name:'Deutsch',tag:'German',speech:'de-DE',a:'Ä'},
+ fr:{name:'Français',tag:'French',speech:'fr-FR',a:'É'}};
+const KEYS=Object.keys(W),EXTRA=KEYS.slice(1);
+
+/* ================= WORDS (edit here if a word needs correcting) =================
+   One line per word:  english emoji|Hindi|Tamil|Telugu|Kannada|Malayalam|Bengali|German|French
+   A slash gives a second word: the second one is shown for the similar English word (big/large = बड़ा/विशाल).
+   #2 marks a second meaning (light = not heavy, light#2 = not dark). It is never shown. */
+const WORDS=`
+@A
+hot 🔥|गरम|சூடான|వేడి|ಬಿಸಿ|ചൂടുള്ള|গরম|heiß|chaud
+cold 🧊|ठंडा/शीतल|குளிர்ந்த|చల్లని|ತಣ್ಣನೆಯ|തണുത്ത|ঠান্ডা/শীতল|kalt/kühl|froid/frais
+big 🐘|बड़ा/विशाल|பெரிய|పెద్ద/భారీ|ದೊಡ್ಡ/ಬೃಹತ್|വലിയ|বড়/বিশাল|groß/riesig|grand/énorme
+small 🐜|छोटा/नन्हा|சிறிய/சின்ன|చిన్న|ಚಿಕ್ಕ/ಸಣ್ಣ|ചെറിയ/കുഞ്ഞു|ছোট/ক্ষুদ্র|klein/winzig|petit/minuscule
+tall 🦒|लंबा|உயரமான|పొడవైన|ಎತ್ತರದ|ഉയരമുള്ള|লম্বা|groß|grand
+short#1|नाटा|குட்டையான|పొట్టి|ಕುಳ್ಳ|ഉയരം കുറഞ്ഞ|বেঁটে|klein|petit
+long 🐍|लंबा|நீளமான|పొడవైన|ಉದ್ದ|നീണ്ട|লম্বা|lang|long
+short#2|छोटा|குட்டையான|పొట్టి|ಗಿಡ್ಡ|നീളം കുറഞ്ഞ|খাটো|kurz|court
+fat|मोटा|குண்டான|లావు|ದಪ್ಪ|തടിച്ച|মোটা|dick|gros
+thin|पतला/दुबला|ஒல்லியான/மெல்லிய|సన్నని|ತೆಳ್ಳಗಿನ/ಸಣಕಲು|മെലിഞ്ഞ|রোগা/পাতলা|dünn/schlank|mince/maigre
+thick|मोटा|தடித்த|మందమైన|ದಪ್ಪ|കട്ടിയുള്ള|পুরু|dick|épais
+thin#2|पतला|மெல்லிய|పలుచని|ತೆಳು|നേർത്ത|পাতলা|dünn|fin
+new ✨|नया|புதிய|కొత్త|ಹೊಸ|പുതിയ|নতুন|neu|nouveau
+old|पुराना|பழைய|పాత|ಹಳೆಯ|പഴയ|পুরোনো|alt|vieux
+young 👦|युवा|இளைய|చిన్న వయసు|ಎಳೆಯ|ചെറുപ്പമായ|তরুণ|jung|jeune
+old#2 👴|बूढ़ा/वृद्ध|வயதான|ముసలి|ವಯಸ್ಸಾದ|പ്രായമായ|বুড়ো/বৃদ্ধ|alt/betagt|vieux/âgé
+good 👍|अच्छा/बढ़िया|நல்ல|మంచి|ಒಳ್ಳೆಯ|നല്ല|ভালো|gut|bon
+bad 👎|बुरा/ख़राब|கெட்ட/மோசமான|చెడు|ಕೆಟ್ಟ|ചീത്ത/മോശം|খারাপ/মন্দ|schlecht/schlimm|mauvais/affreux
+wet 💧|गीला/भीगा|ஈரமான/நனைந்த|తడి|ಒದ್ದೆ|നനഞ്ഞ|ভেজা/সিক্ত|nass/feucht|mouillé/humide
+dry 🌵|सूखा|உலர்ந்த|పొడి|ಒಣ|ഉണങ്ങിയ|শুকনো|trocken|sec
+hard 🪨|कठोर/सख़्त|கடினமான|గట్టి|ಗಟ್ಟಿ|കടുപ്പമുള്ള|শক্ত/কঠিন|hart|dur
+soft 🧸|मुलायम|மென்மையான|మెత్తని|ಮೃದು|മൃദുവായ|নরম|weich|doux
+easy|आसान/सरल|எளிதான/சுலபமான|సులభం/తేలిక|ಸುಲಭ/ಸರಳ|എളുപ്പമായ/ലളിതമായ|সহজ/সরল|leicht/einfach|facile/simple
+hard#2|कठिन|கடினமான|కష్టం|ಕಷ್ಟ|പ്രയാസമുള്ള|কঠিন|schwer|difficile
+light 🪶|हल्का|லேசான|తేలికైన|ಹಗುರ|ഭാരം കുറഞ്ഞ|হালকা|leicht|léger
+heavy 🏋️|भारी|கனமான|బరువైన|ಭಾರ|ഭാരമുള്ള|ভারী|schwer|lourd
+light#2 💡|उजला|வெளிச்சமான|వెలుగు|ಬೆಳಕು|വെളിച്ചമുള്ള|আলোকিত|hell|clair
+dark 🌑|अँधेरा|இருண்ட|చీకటి|ಕತ್ತಲೆ|ഇരുണ്ട|অন্ধকার|dunkel|sombre
+fast 🐆|तेज़/शीघ्र|வேகமான/விரைவான|వేగం/త్వరగా|ವೇಗ/ಶೀಘ್ರ|വേഗത്തിൽ/പെട്ടെന്ന്|দ্রুত/তাড়াতাড়ি|schnell/rasch|rapide/vite
+slow 🐢|धीमा|மெதுவான|నెమ్మది|ನಿಧಾನ|പതുക്കെ|ধীর|langsam|lent
+full 🥛|भरा|நிறைந்த|నిండు|ತುಂಬಿದ|നിറഞ്ഞ|ভরা|voll|plein
+empty 🫙|खाली/रिक्त|காலியான/வெறுமையான|ఖాళీ|ಖಾಲಿ|ഒഴിഞ്ഞ/ശൂന്യമായ|খালি/ফাঁকা|leer|vide
+clean 🧼|साफ़/स्वच्छ|சுத்தமான/தூய்மையான|శుభ్రమైన|ಸ್ವಚ್ಛ/ಶುಚಿ|വൃത്തിയുള്ള|পরিষ্কার/পরিচ্ছন্ন|sauber/rein|propre/net
+dirty 💩|गंदा/मैला|அழுக்கான|మురికి|ಕೊಳಕು|അഴുക്കുള്ള|নোংরা/ময়লা|schmutzig/dreckig|sale/crasseux
+happy 😊|खुश/प्रसन्न|மகிழ்ச்சியான|సంతోషం/ఆనందం|ಸಂತೋಷ/ಖುಷಿ|സന്തോഷമുള്ള|খুশি/আনন্দিত|glücklich/froh|heureux/content
+sad 😢|दुखी/उदास|சோகமான|విచారం/దుఃఖం|ದುಃಖ/ಬೇಸರ|സങ്കടമുള്ള|দুঃখী/বিষণ্ণ|traurig/unglücklich|triste/malheureux
+rich 💰|अमीर/धनी|பணக்கார|ధనిక|ಶ್ರೀಮಂತ/ಧನಿಕ|സമ്പന്നനായ/ധനികനായ|ধনী/বড়লোক|reich/wohlhabend|riche/fortuné
+poor|गरीब/निर्धन|ஏழை|పేద|ಬಡ|ദരിദ്രനായ|গরিব/দরিদ্র|arm/bedürftig|pauvre
+high 🏔️|ऊँचा|உயர்ந்த|ఎత్తైన|ಎತ್ತರ|ഉയർന്ന|উঁচু|hoch|haut
+low|नीचा|தாழ்ந்த|తక్కువ ఎత్తు|ತಗ್ಗು|താഴ്ന്ന|নিচু|niedrig|bas
+loud 📢|तेज़ आवाज़|சத்தமான|బిగ్గర|ಜೋರು|ഉച്ചത്തിലുള്ള|জোরালো|laut|fort
+quiet 🤫|शांत/चुप|அமைதியான|నిశ్శబ్దం|ನಿಶ್ಶಬ್ದ/ಮೌನ|ശാന്തമായ/നിശ്ശബ്ദമായ|শান্ত/নীরব|leise/still|calme/silencieux
+strong 💪|मज़बूत/बलवान|வலிமையான/பலமான|బలమైన|ಬಲಿಷ್ಠ/ಬಲವಾದ|ശക്തമായ/ബലമുള്ള|শক্তিশালী/বলবান|stark/mächtig|fort/puissant
+weak|कमज़ोर/दुर्बल|பலவீனமான|బలహీనమైన|ದುರ್ಬಲ|ദുർബലമായ|দুর্বল|schwach/kraftlos|faible
+wide|चौड़ा|அகலமான|వెడల్పైన|ಅಗಲ|വീതിയുള്ള|চওড়া/প্রশস্ত|breit/weit|large
+narrow|सँकरा|குறுகிய|ఇరుకైన|ಕಿರಿದಾದ|ഇടുങ്ങിയ|সরু|schmal|étroit
+deep 🌊|गहरा|ஆழமான|లోతైన|ಆಳವಾದ|ആഴമുള്ള|গভীর|tief|profond
+shallow|उथला|ஆழமற்ற|లోతులేని|ಆಳವಿಲ್ಲದ|ആഴമില്ലാത്ത|অগভীর|flach|peu profond
+early 🐓|जल्दी|முன்னதாக|ముందుగా|ಬೇಗ|നേരത്തേ|আগে|früh|tôt
+late ⏰|देर से|தாமதமாக|ఆలస్యంగా|ತಡವಾಗಿ|വൈകി|দেরিতে|spät|tard
+near|पास/नज़दीक|அருகில்/பக்கத்தில்|దగ్గర/సమీపం|ಹತ್ತಿರ/ಸಮೀಪ|അടുത്ത്/സമീപം|কাছে/নিকটে|nah|près/proche
+far|दूर|தொலைவில்/தூரத்தில்|దూరం|ದೂರ|ദൂരെ/അകലെ|দূরে|fern/entfernt|loin/éloigné
+right 👉|दायाँ|வலது|కుడి|ಬಲ|വലത്|ডান|rechts|droite
+left 👈|बायाँ|இடது|ఎడమ|ಎಡ|ഇടത്|বাম|links|gauche
+right#2 ✅|सही/ठीक|சரி|సరైన|ಸರಿ|ശരി|ঠিক/সঠিক|richtig/korrekt|juste/correct
+wrong ❌|गलत|தவறு|తప్పు|ತಪ್ಪು|തെറ്റ്|ভুল|falsch|faux
+true ✔️|सच/वास्तविक|உண்மை|నిజం/సత్యం|ನಿಜ/ಸತ್ಯ|സത്യം|সত্য/আসল|wahr/echt|vrai/réel
+false ✖️|झूठ|பொய்|అబద్ధం|ಸುಳ್ಳು|കള്ളം|মিথ্যা|falsch|faux
+sweet 🍬|मीठा|இனிப்பான|తీపి|ಸಿಹಿ|മധുരമുള്ള|মিষ্টি|süß|sucré
+bitter|कड़वा|கசப்பான|చేదు|ಕಹಿ|കയ്പുള്ള|তেতো|bitter|amer
+sour 🍋|खट्टा|புளிப்பான|పులుపు|ಹುಳಿ|പുളിയുള്ള|টক|sauer|acide
+smooth|चिकना|வழுவழுப்பான|నునుపైన|ನುಣುಪು|മിനുസമുള്ള|মসৃণ|glatt|lisse
+rough|खुरदरा|சொரசொரப்பான|గరుకైన|ಒರಟು|പരുപരുത്ത|খসখসে|rau|rugueux
+sharp 🔪|पैना|கூர்மையான|పదునైన|ಹರಿತ|മൂർച്ചയുള്ള|ধারালো|scharf|tranchant
+blunt|कुंद|மழுங்கிய|మొద్దు|ಮೊಂಡು|മൂർച്ചയില്ലാത്ത|ভোঁতা|stumpf|émoussé
+brave 🦁|बहादुर/साहसी|தைரியமான/துணிச்சலான|ధైర్యం|ಧೈರ್ಯಶಾಲಿ|ധൈര്യമുള്ള|সাহসী/নির্ভীক|mutig/tapfer|courageux/brave
+afraid 😨|डरा हुआ/भयभीत|பயந்த|భయపడిన|ಹೆದರಿದ|പേടിച്ച/ഭയന്ന|ভীত|ängstlich|effrayé
+kind 🤗|दयालु/कृपालु|அன்பான/கனிவான|దయగల|ದಯಾಳು|ദയയുള്ള|দয়ালু|nett/freundlich|gentil/bienveillant
+cruel|निर्दयी|கொடூரமான|క్రూరమైన|ಕ್ರೂರ|ക്രൂരമായ|নিষ্ঠুর|grausam|cruel
+polite 🙏|विनम्र|பணிவான|మర్యాదగల|ವಿನಯಶೀಲ|വിനയമുള്ള|ভদ্র|höflich|poli
+rude|अशिष्ट|மரியாதையற்ற|మొరటు|ಅಸಭ್ಯ|മര്യാദയില്ലാത്ത|অভদ্র|unhöflich|impoli
+lazy 🦥|आलसी|சோம்பேறியான|సోమరి|ಸೋಮಾರಿ|മടിയുള്ള|অলস|faul/träge|paresseux/oisif
+active 🏃|सक्रिय|சுறுசுறுப்பான|చురుకైన|ಚುರುಕು|ഊർജ്ജസ്വലമായ|সক্রিয়|aktiv|actif
+clever 🦊|चतुर/होशियार|புத்திசாலி|తెలివైన|ಜಾಣ/ಬುದ್ಧಿವಂತ|ബുദ്ധിയുള്ള/സമർത്ഥനായ|চালাক/বুদ্ধিমান|klug/schlau|malin/intelligent
+wise 🦉|बुद्धिमान|ஞானமுள்ள|జ్ఞానం గల|ವಿವೇಕಿ|വിവേകമുള്ള|জ্ঞানী|weise|sage
+foolish|मूर्ख|முட்டாள்தனமான|మూర్ఖ|ಮೂರ್ಖ|വിഡ്ഢിയായ|বোকা|töricht|sot
+safe 🛟|सुरक्षित|பாதுகாப்பான|సురక్షితం|ಸುರಕ್ಷಿತ|സുരക്ഷിതമായ|নিরাপদ/সুরক্ষিত|sicher/geschützt|sûr/protégé
+unsafe ⚠️|असुरक्षित|பாதுகாப்பற்ற|సురక్షితం కాని|ಅಸುರಕ್ಷಿತ|സുരക്ഷിതമല്ലാത്ത|অনিরাপদ|unsicher/riskant|dangereux/risqué
+tight|कसा हुआ|இறுக்கமான|బిగుతు|ಬಿಗಿ|മുറുകിയ|আঁটসাঁট|eng|serré
+loose|ढीला|தளர்வான|వదులు|ಸಡಿಲ|അയഞ്ഞ|ঢিলা|locker|lâche
+cheap|सस्ता|மலிவான|చౌక|ಅಗ್ಗ|വില കുറഞ്ഞ|সস্তা|billig|bon marché
+costly 💎|महँगा|விலை உயர்ந்த|ఖరీదైన|ದುಬಾರಿ|വിലയേറിയ|দামি|teuer|cher
+alive|जीवित|உயிருள்ள|బతికిన|ಜೀವಂತ|ജീവനുള്ള|জীবিত|lebendig|vivant
+dead 🥀|मृत|இறந்த|చనిపోయిన|ಸತ್ತ|മരിച്ച|মৃত|tot|mort
+awake 👀|जागा हुआ|விழித்திருக்கும்|మేల్కొన్న|ಎಚ್ಚರ|ഉണർന്ന|জাগ্রত|wach|éveillé
+asleep 😴|सोया हुआ|தூங்கும்|నిద్రిస్తున్న|ನಿದ್ದೆಯಲ್ಲಿ|ഉറങ്ങുന്ന|ঘুমন্ত|schlafend|endormi
+fresh 🥬|ताज़ा|புத்தம்புதிய|తాజా|ತಾಜಾ|പുതുമയുള്ള|টাটকা|frisch|frais
+stale|बासी|ஊசிப்போன|పాచిపోయిన|ಹಳಸಿದ|പഴകിയ|বাসি|altbacken|rassis
+raw 🥕|कच्चा|சமைக்காத|పచ్చి|ಹಸಿ|വേവിക്കാത്ത|কাঁচা|roh|cru
+cooked 🍲|पका हुआ|சமைத்த|వండిన|ಬೇಯಿಸಿದ|വേവിച്ച|রান্না করা|gekocht|cuit
+ripe 🥭|पका|பழுத்த|పండిన|ಹಣ್ಣಾದ|പഴുത്ത|পাকা|reif|mûr
+unripe|कच्चा|காயான|పండని|ಹಣ್ಣಾಗದ|പഴുക്കാത്ത|কাঁচা|unreif|pas mûr
+first 🥇|पहला|முதல்|మొదటి|ಮೊದಲ|ആദ്യത്തെ|প্রথম|erste|premier
+last 🏁|आखिरी/अंतिम|கடைசி/இறுதி|చివరి/ఆఖరి|ಕೊನೆಯ/ಅಂತಿಮ|അവസാനത്തെ/ഒടുവിലത്തെ|শেষ/অন্তিম|letzte|dernier/final
+many 🐝|बहुत/अनेक|பல|చాలా/అనేక|ಹಲವು/ಅನೇಕ|പല/അനേകം|অনেক|viele/mehrere|beaucoup/plusieurs
+few|थोड़े|சில|కొన్ని|ಕೆಲವು|കുറച്ച്|অল্প|wenige|peu
+more ➕|ज़्यादा|அதிகம்|ఎక్కువ|ಹೆಚ್ಚು|കൂടുതൽ|বেশি|mehr|plus
+less ➖|कम|குறைவு|తక్కువ|ಕಡಿಮೆ|കുറവ്|কম|weniger|moins
+most|सबसे ज़्यादा|மிக அதிகம்|అత్యధికం|ಅತಿ ಹೆಚ್ಚು|ഏറ്റവും കൂടുതൽ|সবচেয়ে বেশি|am meisten|le plus
+least|सबसे कम|மிகக் குறைவு|అత్యల్పం|ಅತಿ ಕಡಿಮೆ|ഏറ്റവും കുറവ്|সবচেয়ে কম|am wenigsten|le moins
+all|सब|எல்லாம்|అన్నీ|ಎಲ್ಲಾ|എല്ലാം|সব|alle|tous
+none|कोई नहीं|எதுவுமில்லை|ఏదీ కాదు|ಯಾವುದೂ ಇಲ್ಲ|ഒന്നുമില്ല|কোনোটিই নয়|keine|aucun
+single 1️⃣|अकेला|ஒற்றை|ఒంటరి|ಒಂಟಿ|ഒറ്റ|একক|einzeln|simple
+double 2️⃣|दोहरा|இரட்டை|రెట్టింపు|ಜೋಡಿ|ഇരട്ട|দ্বিগুণ|doppelt|double
+modern 🏙️|आधुनिक|நவீன|ఆధునిక|ಆಧುನಿಕ|ആധുനിക|আধুনিক|modern|moderne
+ancient 🏛️|प्राचीन|பழங்கால|ప్రాచీన|ಪ್ರಾಚೀನ|പുരാതന|প্রাচীন|uralt|ancien
+bright 🌟|चमकीला|பிரகாசமான|ప్రకాశవంతమైన|ಪ್ರಕಾಶಮಾನ|തിളക്കമുള്ള|উজ্জ্বল|hell|lumineux
+dim|धुंधला|மங்கலான|మసక|ಮಂದ|മങ്ങിയ|আবছা|trüb|faible
+calm 😌|शांत|அமைதியான|ప్రశాంతం|ಶಾಂತ/ಪ್ರಶಾಂತ|ശാന്തമായ/പ്രശാന്തമായ|শান্ত/স্থির|ruhig/gelassen|calme/serein
+angry 😠|गुस्सा/क्रोधित|கோபமான|కోపం|ಕೋಪ/ಸಿಟ್ಟು|ദേഷ്യമുള്ള/കോപമുള്ള|রাগী/ক্রুদ্ধ|wütend/böse|fâché/en colère
+public|सार्वजनिक|பொது|ప్రజా|ಸಾರ್ವಜನಿಕ|പൊതുവായ|সরকারি|öffentlich|public
+private|निजी|தனியார்|ప్రైవేటు|ಖಾಸಗಿ|സ്വകാര്യ|বেসরকারি|privat|privé
+lucky 🍀|भाग्यशाली|அதிர்ஷ்டசாலி|అదృష్టవంతుడు|ಅದೃಷ್ಟವಂತ|ഭാഗ്യമുള്ള|ভাগ্যবান|glücklich|chanceux
+unlucky|अभागा|துரதிர்ஷ்டசாலி|దురదృష్టవంతుడు|ದುರದೃಷ್ಟವಂತ|ഭാഗ്യമില്ലാത്ത|অভাগা|glücklos|malchanceux
+able|समर्थ|இயலும்|సమర్థ|ಸಮರ್ಥ|കഴിവുള്ള|সক্ষম|fähig|capable
+unable|असमर्थ|இயலாத|అసమర్థ|ಅಸಮರ್ಥ|കഴിവില്ലാത്ത|অক্ষম|unfähig|incapable
+fair ⚖️|उचित/न्यायपूर्ण|நியாயமான|న్యాయమైన|ನ್ಯಾಯಯುತ|ന്യായമായ|ন্যায্য|fair/gerecht|juste/équitable
+unfair|अनुचित|நியாயமற்ற|అన్యాయమైన|ಅನ್ಯಾಯದ|അന്യായമായ|অন্যায্য|unfair|injuste
+tidy 🧹|सुव्यवस्थित|ஒழுங்கான/நேர்த்தியான|చక్కగా ఉన్న|ಅಚ್ಚುಕಟ್ಟು|അടുക്കുള്ള|গোছানো/পরিপাটি|ordentlich/aufgeräumt|rangé/soigné
+messy 🌀|बिखरा हुआ/अस्त-व्यस्त|ஒழுங்கற்ற|చిందరవందర|ಅಸ್ತವ್ಯಸ್ತ|അലങ്കോലമായ|অগোছালো|unordentlich/chaotisch|en désordre
+male 👨|नर|ஆண்|మగ|ಗಂಡು|ആൺ|পুরুষ|männlich|mâle
+female 👩|मादा|பெண்|ఆడ|ಹೆಣ್ಣು|പെൺ|মহিলা|weiblich|femelle
+major|प्रमुख|பெரும்பான்மை|ప్రధాన|ಪ್ರಮುಖ|പ്രധാന|প্রধান|bedeutend|majeur
+minor|मामूली|சிறு|స్వల్ప|ಕಿರಿಯ|നിസ്സാര|সামান্য|gering|mineur
+equal 🟰|बराबर|சமமான|సమానమైన|ಸಮಾನ|തുല്യമായ|সমান|gleich|égal
+unequal|असमान|சமமற்ற|అసమానమైన|ಅಸಮಾನ|അസമമായ|অসমান|ungleich|inégal
+healthy 🥦|स्वस्थ/तंदुरुस्त|ஆரோக்கியமான|ఆరోగ్యకరమైన|ಆರೋಗ್ಯಕರ|ആരോഗ്യമുള്ള|সুস্থ|gesund/wohl|sain/en forme
+sick 🤒|बीमार|நோயுற்ற|జబ్బుపడిన|ಅನಾರೋಗ್ಯದ|രോഗമുള്ള|অসুস্থ|krank|malade
+proud 🦚|घमंडी|கர்வமான|గర్వంగల|ಜಂಬದ|അഹങ്കാരമുള്ള|গর্বিত|stolz|fier
+humble|विनीत|அடக்கமான|వినయంగల|ವಿನಮ್ರ|എളിമയുള്ള|বিনয়ী|bescheiden|humble
+famous 🌠|प्रसिद्ध|புகழ்பெற்ற|ప్రసిద్ధ|ಪ್ರಸಿದ್ಧ|പ്രശസ്തമായ|বিখ্যাত|berühmt|célèbre
+unknown ❓|अज्ञात|அறியப்படாத|తెలియని|ಅಜ್ಞಾತ|അറിയപ്പെടാത്ത|অজানা|unbekannt|inconnu
+ugly|बदसूरत|அசிங்கமான|అందవికారమైన|ಕುರೂಪ|വിരൂപമായ|কুৎসিত|hässlich|laid
+pretty 🌸|सुंदर/ख़ूबसूरत|அழகான|అందమైన|ಸುಂದರ/ಚೆಂದದ|ഭംഗിയുള്ള/സുന്ദരമായ|সুন্দর|hübsch/schön|joli/beau
+warm ☕|गुनगुना|வெதுவெதுப்பான|వెచ్చని|ಬೆಚ್ಚಗಿನ|ഇളംചൂടുള്ള|উষ্ণ|warm|tiède
+cool 🌬️|शीतल|குளுமையான|చల్లని|ತಂಪಾದ|കുളിരുള്ള|শীতল|kühl|frais
+solid 🧱|ठोस|திடமான|ఘనం|ಘನ|ഖരം|কঠিন|fest|solide
+liquid 🫗|तरल|திரவமான|ద్రవం|ದ್ರವ|ദ്രാവകം|তরল|flüssig|liquide
+sunny ☀️|धूप वाला|வெயிலான|ఎండగా ఉన్న|ಬಿಸಿಲಿನ|വെയിലുള്ള|রোদেলা|sonnig|ensoleillé
+cloudy ☁️|बादल वाला|மேகமூட்டமான|మబ్బుగా ఉన్న|ಮೋಡ ಕವಿದ|മേഘാവൃതമായ|মেঘলা|bewölkt|nuageux
+present 🙋|उपस्थित|வந்திருக்கும்|హాజరు|ಹಾಜರು|ഹാജരായ|উপস্থিত|anwesend|présent
+absent|अनुपस्थित|வராத|గైర్హాజరు|ಗೈರುಹಾಜರು|ഹാജരാകാത്ത|অনুপস্থিত|abwesend|absent
+inner|भीतरी|உட்புற|లోపలి|ಒಳಗಿನ|അകത്തെ|ভেতরের|innere|intérieur
+outer|बाहरी|வெளிப்புற|బయటి|ಹೊರಗಿನ|പുറത്തെ|বাইরের|äußere|extérieur
+upper ⬆️|ऊपरी|மேல்|పై|ಮೇಲಿನ|മുകളിലെ|উপরের|obere|supérieur
+lower ⬇️|निचला|கீழ்|కింది|ಕೆಳಗಿನ|താഴത്തെ|নিচের|untere|inférieur
+usual|सामान्य|வழக்கமான|మామూలు|ಸಾಮಾನ್ಯ|സാധാരണമായ|সাধারণ|üblich|habituel
+unusual 🦄|असामान्य|அசாதாரண|అసాధారణ|ಅಸಾಮಾನ್ಯ|അസാധാരണമായ|অসাধারণ|ungewöhnlich|inhabituel
+hungry 🍽️|भूखा|பசியான|ఆకలి|ಹಸಿದ|വിശക്കുന്ന|ক্ষুধার্ত|hungrig|affamé
+simple|सरल|எளிய|సరళ|ಸರಳ|ലളിതമായ|সরল|einfach|simple
+complex 🧩|जटिल|சிக்கலான|సంక్లిష్ట|ಸಂಕೀರ್ಣ|സങ്കീർണ്ണമായ|জটিল|komplex|complexe
+gentle|कोमल|மென்மையான|సున్నితమైన|ಸೌಮ್ಯ|സൗമ്യമായ|মৃদু|sanft/mild|doux/léger
+tired 🥱|थका हुआ|களைப்பான/சோர்வான|అలసిన|ದಣಿದ/ಆಯಾಸಗೊಂಡ|ക്ഷീണിച്ച/തളർന്ന|ক্লান্ত/পরিশ্রান্ত|müde/erschöpft|fatigué/las
+sleepy 🥱|उनींदा|தூக்கமான|నిద్రమత్తు|ನಿದ್ದೆಗಣ್ಣಿನ|ഉറക്കംതൂങ്ങിയ|ঘুমঘুম|schläfrig|somnolent
+strange 👽|अजीब/विचित्र|விசித்திரமான/வினோதமான|వింత/విచిత్రం|ವಿಚಿತ್ರ|വിചിത്രമായ|অদ্ভুত/বিচিত্র|seltsam/komisch|étrange/bizarre
+funny 🤡|मज़ेदार/हास्यजनक|வேடிக்கையான|సరదా/హాస్యం|ತಮಾಷೆಯ/ಹಾಸ್ಯದ|തമാശയുള്ള|মজার/হাস্যকর|lustig/witzig|drôle/amusant
+same 👯|एक जैसा/समान|ஒரே மாதிரி|ఒకేలా|ಒಂದೇ ರೀತಿ|ഒരുപോലെ|একই|gleich|pareil/identique
+whole 🍕|पूरा/संपूर्ण|முழு|మొత్తం/పూర్తి|ಇಡೀ/ಪೂರ್ಣ|മുഴുവൻ/പൂർണ്ണമായ|পুরো/সম্পূর্ণ|ganz/gesamt|entier/complet
+shiny 💿|चमकदार|பளபளப்பான|మెరిసే|ಹೊಳೆಯುವ|തിളങ്ങുന്ന|চকচকে|glänzend|brillant/luisant
+tasty 😋|स्वादिष्ट|சுவையான|రుచికరమైన|ರುಚಿಯಾದ|രുചിയുള്ള|সুস্বাদু|lecker/köstlich|délicieux/savoureux
+dull 😑|नीरस/उबाऊ|சலிப்பான|విసుగు|ನೀರಸ|വിരസമായ|একঘেয়ে|langweilig/fade|ennuyeux/fade
+great 🏆|शानदार|அருமையான/சிறப்பான|గొప్ప/అద్భుతం|ಅದ್ಭುತ/ಶ್ರೇಷ್ಠ|മികച്ച/ഗംഭീരമായ|দারুণ/চমৎকার|großartig/prächtig|génial/superbe
+@V
+open 📖|खोलना|திற|తెరువు|ತೆರೆ|തുറക്കുക|খোলা|öffnen|ouvrir
+close 📕|बंद करना|மூடு|మూయి|ಮುಚ್ಚು|അടയ്ക്കുക|বন্ধ করা|schließen/zumachen|fermer
+come|आना|வா|రా|ಬಾ|വരുക|আসা|kommen|venir
+go|जाना|போ|వెళ్ళు|ಹೋಗು|പോകുക|যাওয়া|gehen|aller
+give 🤲|देना|கொடு/அளி|ఇవ్వు|ಕೊಡು/ನೀಡು|കൊടുക്കുക/നൽകുക|দেওয়া|geben/anbieten|donner/offrir
+take|लेना|எடு|తీసుకో|ತೆಗೆದುಕೊ|എടുക്കുക|নেওয়া|nehmen|prendre
+buy 🛒|ख़रीदना|வாங்கு|కొను|ಕೊಳ್ಳು|വാങ്ങുക|কেনা|kaufen|acheter
+sell|बेचना|வில்|అమ్ము|ಮಾರು|വിൽക്കുക|বিক্রি করা|verkaufen|vendre
+push|धकेलना/धक्का देना|தள்ளு|తోయి/నెట్టు|ತಳ್ಳು/ನೂಕು|തള്ളുക|ঠেলা/ধাক্কা দেওয়া|schieben/schubsen|pousser
+pull 🪢|खींचना|இழு|లాగు|ಎಳೆ|വലിക്കുക|টানা|ziehen/zerren|tirer
+laugh 😂|हँसना|சிரி|నవ్వు|ನಗು|ചിരിക്കുക|হাসা|lachen/kichern|rire/glousser
+cry 😭|रोना|அழு|ఏడువు|ಅಳು|കരയുക|কাঁদা|weinen/heulen|pleurer/sangloter
+sit 🪑|बैठना|உட்கார்|కూర్చో|ಕುಳಿತುಕೊ|ഇരിക്കുക|বসা|sitzen|s'asseoir
+stand 🧍|खड़ा होना|நில்|నిలబడు|ನಿಲ್ಲು|നിൽക്കുക|দাঁড়ানো|stehen|se lever
+sleep 😴|सोना|தூங்கு/உறங்கு|నిద్రపో|ನಿದ್ರಿಸು/ಮಲಗು|ഉറങ്ങുക|ঘুমানো|schlafen/schlummern|dormir/sommeiller
+wake|जागना|விழி|మేల్కొను|ಏಳು|ഉണരുക|জাগা|aufwachen|se réveiller
+start 🚦|शुरू करना/आरंभ करना|தொடங்கு/ஆரம்பி|మొదలుపెట్టు/ప్రారంభించు|ಶುರುಮಾಡು/ಆರಂಭಿಸು|തുടങ്ങുക/ആരംഭിക്കുക|শুরু করা/আরম্ভ করা|anfangen/beginnen|commencer/débuter
+stop 🛑|रोकना|நிறுத்து|ఆపు|ನಿಲ್ಲಿಸು|നിർത്തുക|থামা|anhalten/stoppen|arrêter/stopper
+end 🔚|समाप्त करना/ख़त्म करना|முடி|ముగించు/పూర్తిచేయి|ಮುಗಿಸು/ಕೊನೆಗೊಳಿಸು|അവസാനിപ്പിക്കുക/തീർക്കുക|শেষ করা/সমাপ্ত করা|enden/aufhören|finir/terminer
+win 🏆|जीतना|வெற்றி பெறு|గెలువు|ಗೆಲ್ಲು|ജയിക്കുക|জেতা|gewinnen/siegen|gagner/triompher
+lose|हारना|தோற்றுப்போ|ఓడిపో|ಸೋಲು|തോൽക്കുക|হারা|verlieren|perdre
+find 🔍|ढूँढना/खोजना|கண்டுபிடி|కనుగొను|ಹುಡುಕು|കണ്ടെത്തുക|খুঁজে পাওয়া|finden/entdecken|trouver/repérer
+lose#2|खोना|தொலை|పోగొట్టుకో|ಕಳೆದುಕೊ|നഷ്ടപ്പെടുത്തുക|হারানো|verlieren|perdre
+float 🛟|तैरना|மித|తేలు|ತೇಲು|പൊങ്ങിക്കിടക്കുക|ভাসা|schwimmen|flotter
+sink ⚓|डूबना|மூழ்கு|మునుగు|ಮುಳುಗು|മുങ്ങുക|ডোবা|sinken|couler
+rise 🌅|उठना|எழு|పైకి లేచు|ಮೇಲೇರು|ഉയരുക|ওঠা|steigen|monter
+fall 🍂|गिरना|விழு|పడు|ಬೀಳು|വീഴുക|পড়া|fallen/stürzen|tomber/chuter
+enter 🚪|प्रवेश करना|நுழை|ప్రవేశించు|ಪ್ರವೇಶಿಸು|പ്രവേശിക്കുക|প্রবেশ করা|eintreten|entrer
+leave|चले जाना/प्रस्थान करना|கிளம்பு/புறப்படு|బయలుదేరు|ಹೊರಡು|പുറപ്പെടുക|চলে যাওয়া|weggehen/abreisen|partir/quitter
+arrive 🛬|पहुँचना|வந்து சேர்|చేరుకో|ತಲುಪು|എത്തിച്ചേരുക|পৌঁছানো|ankommen|arriver
+add ➕|जोड़ना|சேர்|కలుపు|ಸೇರಿಸು|ചേർക്കുക|যোগ করা|hinzufügen|ajouter
+remove|हटाना|நீக்கு|తీసివేయి|ತೆಗೆದುಹಾಕು|നീക്കുക|সরানো|entfernen|enlever
+build 🏗️|बनाना|கட்டு|నిర్మించు|ಕಟ್ಟು|പണിയുക|গড়া|bauen|construire
+break 💔|तोड़ना|உடை|పగలగొట్టు|ಒಡೆ|പൊട്ടിക്കുക|ভাঙা|zerbrechen/zerschlagen|casser/briser
+catch 🧤|पकड़ना|பிடி|పట్టుకో|ಹಿಡಿ|പിടിക്കുക|ধরা|fangen/schnappen|attraper/saisir
+throw 🤾|फेंकना|எறி/வீசு|విసురు|ಎಸೆ|എറിയുക|ছোঁড়া/নিক্ষেপ করা|werfen/schleudern|lancer/jeter
+lend|उधार देना|கடன் கொடு|అప్పు ఇవ్వు|ಸಾಲ ಕೊಡು|കടം കൊടുക്കുക|ধার দেওয়া|leihen|prêter
+borrow|उधार लेना|கடன் வாங்கு|అప్పు తీసుకో|ಸಾಲ ತೆಗೆದುಕೊ|കടം വാങ്ങുക|ধার নেওয়া|ausleihen|emprunter
+save 🐷|बचाना|சேமி|ఆదా చేయి|ಉಳಿಸು|മിച്ചം വയ്ക്കുക|জমানো|sparen|épargner
+spend 💸|ख़र्च करना|செலவிடு|ఖర్చు చేయి|ಖರ್ಚು ಮಾಡು|ചെലവഴിക്കുക|খরচ করা|ausgeben|dépenser
+send 📤|भेजना|அனுப்பு|పంపు|ಕಳುಹಿಸು|അയയ്ക്കുക|পাঠানো|senden|envoyer
+receive 📥|पाना/प्राप्त करना|பெறு|పొందు|ಪಡೆ|ലഭിക്കുക|পাওয়া|bekommen/erhalten|recevoir/obtenir
+live|जीना|வாழ்|జీవించు|ಬದುಕು|ജീവിക്കുക|বাঁচা|leben|vivre
+die|मरना|இற|చనిపో|ಸಾಯು|മരിക്കുക|মরা|sterben|mourir
+ask 🙋|पूछना|கேள்|అడుగు|ಕೇಳು|ചോദിക്കുക|জিজ্ঞাসা করা|fragen/erkundigen|demander/interroger
+answer 💬|उत्तर देना/जवाब देना|பதில் சொல்/விடையளி|జవాబు ఇవ్వు|ಉತ್ತರಿಸು|ഉത്തരം പറയുക/മറുപടി പറയുക|উত্তর দেওয়া/জবাব দেওয়া|antworten/erwidern|répondre/répliquer
+accept|स्वीकार करना|ஏற்றுக்கொள்|అంగీకరించు|ಒಪ್ಪಿಕೊ|സ്വീകരിക്കുക|গ্রহণ করা|annehmen|accepter
+refuse|मना करना|மறு|నిరాకరించు|ನಿರಾಕರಿಸು|നിരസിക്കുക|প্রত্যাখ্যান করা|ablehnen|refuser
+allow|अनुमति देना/इजाज़त देना|அனுமதி|అనుమతించు|ಅನುಮತಿಸು|അനുവദിക്കുക|অনুমতি দেওয়া|erlauben/gestatten|permettre/autoriser
+forbid 🚫|रोक लगाना|தடு|నిషేధించు|ನಿಷೇಧಿಸು|വിലക്കുക|নিষেধ করা|verbieten|interdire
+teach 👩‍🏫|सिखाना/पढ़ाना|கற்றுக்கொடு/கற்பி|నేర్పు/బోధించు|ಕಲಿಸು/ಬೋಧಿಸು|പഠിപ്പിക്കുക|শেখানো/পড়ানো|lehren/unterrichten|enseigner/instruire
+learn 🎒|सीखना|கற்றுக்கொள்/படி|నేర్చుకో/చదువు|ಕಲಿ/ಓದು|പഠിക്കുക|শেখা/পড়া|lernen/studieren|apprendre/étudier
+speak 🗣️|बोलना/बात करना|பேசு|మాట్లాడు|ಮಾತನಾಡು|സംസാരിക്കുക|কথা বলা|sprechen/reden|parler/discuter
+listen 👂|सुनना|கவனி/கேள்|విను|ಆಲಿಸು/ಕೇಳು|ശ്രദ്ധിക്കുക/കേൾക്കുക|শোনা|zuhören/hören|écouter/entendre
+help 🤝|मदद करना/सहायता करना|உதவு|సహాయం చేయి|ಸಹಾಯ ಮಾಡು/ನೆರವಾಗು|സഹായിക്കുക|সাহায্য করা/সহায়তা করা|helfen/unterstützen|aider/assister
+harm|नुकसान पहुँचाना|தீங்கு செய்|హాని చేయి|ಹಾನಿ ಮಾಡು|ഉപദ്രവിക്കുക|ক্ষতি করা|schaden|nuire
+lock 🔒|ताला लगाना|பூட்டு|తాళం వేయి|ಬೀಗ ಹಾಕು|പൂട്ടുക|তালা দেওয়া|abschließen|verrouiller
+unlock 🔓|ताला खोलना|பூட்டைத் திற|తాళం తీయి|ಬೀಗ ತೆಗೆ|പൂട്ട് തുറക്കുക|তালা খোলা|aufschließen|déverrouiller
+tie 🎀|बाँधना|கட்டு|కట్టు|ಕಟ್ಟು|കെട്ടുക|বাঁধা|binden|attacher
+untie|खोलना|அவிழ்|విప్పు|ಬಿಚ್ಚು|അഴിക്കുക|খোলা|losbinden|détacher
+fold|मोड़ना|மடி|మడతపెట్టు|ಮಡಿಸು|മടക്കുക|ভাঁজ করা|falten|plier
+unfold|तह खोलना|விரி|మడత విప్పు|ಮಡಿಕೆ ಬಿಚ್ಚು|നിവർത്തുക|ভাঁজ খোলা|entfalten|déplier
+like 👍|पसंद करना|விரும்பு|ఇష్టపడు|ಇಷ್ಟಪಡು|ഇഷ്ടപ്പെടുക|পছন্দ করা|mögen|aimer bien
+dislike 👎|नापसंद करना|வெறு|ఇష్టపడకపోవు|ಇಷ್ಟಪಡದಿರು|ഇഷ്ടപ്പെടാതിരിക്കുക|অপছন্দ করা|nicht mögen|ne pas aimer
+freeze 🧊|जमना|உறை|గడ్డకట్టు|ಹೆಪ್ಪುಗಟ್ಟು|തണുത്തുറയുക|জমে যাওয়া|gefrieren|geler
+melt 🫠|पिघलना|உருகு|కరుగు|ಕರಗು|ഉരുകുക|গলা|schmelzen|fondre
+hide 🙈|छिपाना|மறை/ஒளி|దాచు|ಅಡಗಿಸು/ಬಚ್ಚಿಡು|ഒളിപ്പിക്കുക/മറയ്ക്കുക|লুকানো|verstecken/verbergen|cacher/dissimuler
+show|दिखाना/प्रदर्शित करना|காட்டு|చూపించు/ప్రదర్శించు|ತೋರಿಸು/ಪ್ರದರ್ಶಿಸು|കാണിക്കുക/പ്രദർശിപ്പിക്കുക|দেখানো/প্রদর্শন করা|zeigen/vorführen|montrer/afficher
+grow 🌱|बढ़ना|வளர்|పెరుగు|ಬೆಳೆ|വളരുക|বাড়া|wachsen|grandir
+shrink|सिकुड़ना|சுருங்கு|కుంచించుకుపో|ಕುಗ್ಗು|ചുരുങ്ങുക|সঙ্কুচিত হওয়া|schrumpfen|rétrécir
+join 🔗|जोड़ना/मिलाना|இணை|కలుపు/జతచేయి|ಜೋಡಿಸು/ಸೇರಿಸು|യോജിപ്പിക്കുക/ബന്ധിപ്പിക്കുക|জোড়া দেওয়া/যুক্ত করা|verbinden/verknüpfen|joindre/relier
+split|अलग करना|பிரி|విడదీయి|ಬೇರ್ಪಡಿಸು|പിളർക്കുക|ভাগ করা|teilen|séparer
+attack ⚔️|हमला करना|தாக்கு|దాడి చేయి|ದಾಳಿ ಮಾಡು|ആക്രമിക്കുക|আক্রমণ করা|angreifen|attaquer
+defend 🛡️|रक्षा करना/बचाव करना|பாதுகா|రక్షించు/కాపాడు|ರಕ್ಷಿಸು/ಕಾಪಾಡು|പ്രതിരോധിക്കുക/സംരക്ഷിക്കുക|রক্ষা করা|verteidigen/schützen|défendre/protéger
+love ❤️|प्यार करना|நேசி|ప్రేమించు|ಪ್ರೀತಿಸು|സ്നേഹിക്കുക|ভালোবাসা|lieben|aimer/adorer
+hate 💢|नफ़रत करना/घृणा करना|வெறு|ద్వేషించు|ದ್ವೇಷಿಸು|വെറുക്കുക|ঘৃণা করা|hassen/verabscheuen|détester/haïr
+work 👷|काम करना|வேலை செய்|పనిచేయి|ಕೆಲಸ ಮಾಡು|ജോലി ചെയ്യുക|কাজ করা|arbeiten|travailler
+play 🎮|खेलना|விளையாடு|ఆడు|ಆಡು|കളിക്കുക|খেলা|spielen|jouer
+rest 🛋️|आराम करना/विश्राम करना|ஓய்வெடு|విశ్రాంతి తీసుకో|ವಿಶ್ರಮಿಸು|വിശ്രമിക്കുക|বিশ্রাম নেওয়া|ausruhen/entspannen|se reposer/se détendre
+smile 🙂|मुस्कुराना|புன்னகை செய்|చిరునవ్వు నవ్వు|ಮುಗುಳ್ನಗು|പുഞ്ചിരിക്കുക|মুচকি হাসা|lächeln/grinsen|sourire
+frown ☹️|भौंहें चढ़ाना|முகம் சுளி|ముఖం చిట్లించు|ಮುಖ ಸಿಂಡರಿಸು|നെറ്റി ചുളിക്കുക|ভ্রু কুঁচকানো|Stirn runzeln|froncer
+whisper 🤫|फुसफुसाना|கிசுகிசு|గుసగుసలాడు|ಪಿಸುಗುಟ್ಟು|മന്ത്രിക്കുക|ফিসফিস করা|flüstern|chuchoter
+shout 📣|चिल्लाना/चीखना|கத்து|అరువు/కేకవేయి|ಕೂಗು/ಕಿರುಚು|അലറുക/നിലവിളിക്കുക|চিৎকার করা/চেঁচানো|rufen/schreien|crier/hurler
+lead|अगुवाई करना|வழிநடத்து|నడిపించు|ಮುನ್ನಡೆಸು|നയിക്കുക|নেতৃত্ব দেওয়া|führen|guider
+follow 🐾|पीछे चलना|பின்தொடர்|అనుసరించు|ಹಿಂಬಾಲಿಸು|പിന്തുടരുക|অনুসরণ করা|folgen|suivre
+praise 👏|प्रशंसा करना|பாராட்டு|పొగుడు|ಹೊಗಳು|പ്രശംസിക്കുക|প্রশংসা করা|loben|féliciter
+scold|डाँटना|திட்டு|తిట్టు|ಬೈ|ശകാരിക്കുക|বকা|schimpfen|gronder
+move|हिलना|நகர்|కదులు|ಚಲಿಸು|നീങ്ങുക|নড়া|bewegen|bouger
+stay|रुकना/ठहरना|தங்கு/இரு|ఉండు/ఆగు|ಉಳಿದುಕೊ/ಇರು|നിൽക്കുക/തങ്ങുക|থাকা/রয়ে যাওয়া|bleiben/verweilen|rester/demeurer
+lift 🏋️|उठाना|தூக்கு/உயர்த்து|ఎత్తు/పైకెత్తు|ಎತ್ತು/ಮೇಲೆತ್ತು|ഉയർത്തുക/പൊക്കുക|তোলা/উত্তোলন করা|heben/hochheben|soulever/lever
+drop|गिराना|கீழே போடு|కింద పడేయి|ಬೀಳಿಸು|താഴെയിടുക|ফেলা|fallen lassen|lâcher
+import 🚢|आयात करना|இறக்குமதி செய்|దిగుమతి చేయి|ಆಮದು ಮಾಡು|ഇറക്കുമതി ചെയ്യുക|আমদানি করা|importieren|importer
+export 🚚|निर्यात करना|ஏற்றுமதி செய்|ఎగుమతి చేయి|ರಫ್ತು ಮಾಡು|കയറ്റുമതി ചെയ്യുക|রপ্তানি করা|exportieren|exporter
+look 👀|देखना|பார்/நோக்கு|చూడు|ನೋಡು|നോക്കുക|দেখা/তাকানো|schauen/blicken|regarder/contempler
+walk 🚶|चलना/टहलना|நட|నడువు|ನಡೆ|നടക്കുക|হাঁটা/বেড়ানো|gehen/spazieren|marcher/se promener
+run 🏃|दौड़ना|ஓடு|పరుగెత్తు|ಓಡು|ഓടുക|দৌড়ানো|laufen/rennen|courir
+jump 🦘|कूदना/उछलना|குதி/தாவு|దూకు/గెంతు|ಹಾರು/ನೆಗೆ|ചാടുക|লাফানো|springen/hüpfen|sauter/bondir
+hit 🥊|मारना/पीटना|அடி|కొట్టు|ಹೊಡೆ|അടിക്കുക|মারা/আঘাত করা|schlagen/hauen|frapper/taper
+hold ✊|पकड़े रहना/थामना|பிடி/பற்று|పట్టుకో|ಹಿಡಿದುಕೊ|പിടിക്കുക|ধরে রাখা|halten/festhalten|tenir/serrer
+choose 👆|चुनना/पसंद करना|தேர்ந்தெடு|ఎంచుకో/ఎన్నుకో|ಆರಿಸು/ಆಯ್ಕೆಮಾಡು|തിരഞ്ഞെടുക്കുക|বাছা/পছন্দ করা|wählen/auswählen|choisir/sélectionner
+fix 🔧|ठीक करना/मरम्मत करना|சரிசெய்/பழுதுபார்|బాగుచేయి/మరమ్మతు చేయి|ಸರಿಪಡಿಸು/ದುರಸ್ತಿ ಮಾಡು|നന്നാക്കുക/ശരിയാക്കുക|ঠিক করা/মেরামত করা|reparieren/flicken|réparer
+cut ✂️|काटना|வெட்டு/நறுக்கு|కోయి/తరుగు|ಕತ್ತರಿಸು/ಕೊಯ್ಯಿ|മുറിക്കുക/അരിയുക|কাটা|schneiden|couper/trancher
+tear|फाड़ना|கிழி|చింపు|ಹರಿ|കീറുക|ছেঁড়া|zerreißen/reißen|déchirer
+need|ज़रूरत होना/आवश्यकता होना|தேவைப்படு|అవసరపడు|ಬೇಕಾಗು|ആവശ്യപ്പെടുക|প্রয়োজন হওয়া/দরকার হওয়া|brauchen/benötigen|avoir besoin/nécessiter
+want 🌠|चाहना/इच्छा करना|விரும்பு/ஆசைப்படு|కోరుకో|ಬಯಸು/ಆಸೆಪಡು|ആഗ്രഹിക്കുക|চাওয়া/ইচ্ছা করা|wollen/wünschen|vouloir/désirer
+gather 🧺|इकट्ठा करना/एकत्र करना|சேகரி/திரட்டு|సేకరించు/పోగుచేయి|ಸಂಗ್ರಹಿಸು/ಒಟ್ಟುಗೂಡಿಸು|ശേഖരിക്കുക|জড়ো করা/সংগ্রহ করা|sammeln/einsammeln|ramasser/collecter
+mix 🥣|मिलाना|கல|కలుపు|ಬೆರೆಸು|കലർത്തുക|মেশানো|mischen/vermengen|mélanger/mixer
+think 🤔|सोचना/विचार करना|யோசி/சிந்தி|ఆలోచించు|ಯೋಚಿಸು/ಚಿಂತಿಸು|ചിന്തിക്കുക/ആലോചിക്കുക|ভাবা/চিন্তা করা|denken/grübeln|penser/réfléchir
+make 🛠️|बनाना/रचना करना|செய்/உருவாக்கு|చేయి/సృష్టించు|ಮಾಡು/ರಚಿಸು|ഉണ്ടാക്കുക/സൃഷ്ടിക്കുക|বানানো/তৈরি করা|machen/erschaffen|faire/créer
+shake 🫨|काँपना/थरथराना|நடுங்கு|వణుకు|ನಡುಗು|വിറയ്ക്കുക|কাঁপা|zittern/beben|trembler/secouer
+shine ✨|चमकना|ஒளிர்/பிரகாசி|మెరువు/ప్రకాశించు|ಹೊಳೆ/ಬೆಳಗು|തിളങ്ങുക/പ്രകാശിക്കുക|চমকানো/জ্বলজ্বল করা|scheinen/leuchten|briller/luire
+spin 🌀|घूमना|சுழல்/சுற்று|తిరుగు|ತಿರುಗು/ಸುತ್ತು|കറങ്ങുക/ചുറ്റുക|ঘোরা|drehen/kreiseln|tourner/tournoyer
+fly 🦅|उड़ना|பற|ఎగురు|ಹಾರು|പറക്കുക|ওড়া|fliegen/schweben|voler/planer
+rush 💨|जल्दी करना|விரை/அவசரப்படு|తొందరపడు|ಅವಸರಪಡು|തിരക്കുകൂട്ടുക|তাড়াহুড়ো করা|eilen/hetzen|se presser/se hâter
+rescue 🚒|बचाना|காப்பாற்று/மீட்டெடு|కాపాడు/రక్షించు|ಕಾಪಾಡು/ರಕ್ಷಿಸು|രക്ഷിക്കുക|উদ্ধার করা/বাঁচানো|retten|sauver/secourir
+steal 🦝|चुराना/चोरी करना|திருடு/கொள்ளையடி|దొంగిలించు|ಕದಿ/ದೋಚು|മോഷ്ടിക്കുക/കക്കുക|চুরি করা|stehlen/rauben|voler/dérober
+copy 📝|नकल करना|நகலெடு|అనుకరించు|ನಕಲು ಮಾಡು/ಅನುಕರಿಸು|പകർത്തുക/അനുകരിക്കുക|নকল করা/অনুকরণ করা|kopieren/nachahmen|copier/imiter
+fight 🤼|लड़ना|சண்டையிடு|పోరాడు|ಹೋರಾಡು|പോരാടുക|লড়া|kämpfen|se battre
+touch 🫳|छूना/स्पर्श करना|தொடு|తాకు/ముట్టుకో|ಮುಟ್ಟು/ಸ್ಪರ್ಶಿಸು|തൊടുക/സ്പർശിക്കുക|ছোঁয়া/স্পর্শ করা|berühren/fühlen|toucher/palper
+tell|बताना|சொல்/தெரிவி|చెప్పు/తెలియజేయి|ಹೇಳು/ತಿಳಿಸು|പറയുക/അറിയിക്കുക|বলা/জানানো|sagen/informieren|dire/informer
+chase 🏃|पीछा करना|துரத்து|తరుము|ಅಟ್ಟಿಸಿಕೊಂಡು ಹೋಗು|ഓടിക്കുക|তাড়া করা|jagen/verfolgen|poursuivre/pourchasser
+@N
+day ☀️|दिन|பகல்|పగలు|ಹಗಲು|പകൽ|দিন|Tag|jour
+night 🌙|रात|இரவு|రాత్రి|ರಾತ್ರಿ|രാത്രി|রাত|Nacht|nuit
+boy 👦|लड़का|சிறுவன்|అబ్బాయి|ಹುಡುಗ|ആൺകുട്ടി|ছেলে|Junge/Bub|garçon
+girl 👧|लड़की|சிறுமி|అమ్మాయి|ಹುಡುಗಿ|പെൺകുട്ടി|মেয়ে|Mädchen|fille
+man 👨|पुरुष|ஆண்|పురుషుడు|ಗಂಡಸು|പുരുഷൻ|পুরুষ|Mann|homme
+woman 👩|स्त्री/महिला|பெண்|స్త్రీ/మహిళ|ಹೆಂಗಸು/ಮಹಿಳೆ|സ്ത്രീ/വനിത|নারী/মহিলা|Frau/Dame|femme/dame
+king 🤴|राजा/शासक|அரசன்/மன்னன்|రాజు/పాలకుడు|ರಾಜ/ದೊರೆ|രാജാവ്/ഭരണാധികാരി|রাজা/শাসক|König/Herrscher|roi/souverain
+queen 👸|रानी|அரசி|రాణి|ರಾಣಿ|രാജ്ഞി|রানি|Königin|reine
+father 👨|पिता/पापा|தந்தை/அப்பா|తండ్రి/నాన్న|ತಂದೆ/ಅಪ್ಪ|പിതാവ്/അച്ഛൻ|পিতা/বাবা|Vater/Papa|père/papa
+mother 👩|माता/माँ|தாய்/அம்மா|తల్లి/అమ్మ|ತಾಯಿ/ಅಮ್ಮ|മാതാവ്/അമ്മ|মাতা/মা|Mutter/Mama|mère/maman
+brother 👦|भाई|சகோதரன்|సోదరుడు|ಸಹೋದರ|സഹോദരൻ|ভাই|Bruder|frère
+sister 👧|बहन|சகோதரி|సోదరి|ಸಹೋದರಿ|സഹോദരി|বোন|Schwester|sœur
+uncle 👨|चाचा|மாமா|మామయ్య|ಚಿಕ್ಕಪ್ಪ|അമ്മാവൻ|কাকা|Onkel|oncle
+aunt 👩|चाची|மாமி|అత్తయ్య|ಚಿಕ್ಕಮ್ಮ|അമ്മായി|কাকি|Tante|tante
+husband 🤵|पति|கணவன்|భర్త|ಗಂಡ|ഭർത്താവ്|স্বামী|Ehemann|mari
+wife 👰|पत्नी|மனைவி|భార్య|ಹೆಂಡತಿ|ഭാര്യ|স্ত্রী|Ehefrau|épouse
+friend 🧑‍🤝‍🧑|दोस्त/मित्र|நண்பன்/தோழன்|స్నేహితుడు/మిత్రుడు|ಸ್ನೇಹಿತ/ಗೆಳೆಯ|കൂട്ടുകാരൻ/സുഹൃത്ത്|বন্ধু/সখা|Freund/Kumpel|ami/copain
+enemy|दुश्मन/शत्रु|எதிரி/பகைவன்|శత్రువు|ಶತ್ರು/ವೈರಿ|ശത്രു|শত্রু/দুশমন|Feind/Gegner|ennemi/adversaire
+war ⚔️|युद्ध/लड़ाई|போர்/சண்டை|యుద్ధం/పోరు|ಯುದ್ಧ/ಕದನ|യുദ്ധം/പോര്|যুদ্ধ/লড়াই|Krieg/Schlacht|guerre/bataille
+peace 🕊️|शांति|அமைதி|శాంతి|ಶಾಂತಿ|സമാധാനം|শান্তি|Frieden|paix
+life 🌱|जीवन|வாழ்வு|జీవితం|ಜೀವನ|ജീവിതം|জীবন|Leben|vie
+death|मृत्यु|மரணம்|మరణం|ಮರಣ|മരണം|মৃত্যু|Tod|mort
+birth 👶|जन्म|பிறப்பு|పుట్టుక|ಹುಟ್ಟು|ജനനം|জন্ম|Geburt|naissance
+truth|सच|உண்மை|నిజం|ಸತ್ಯ|സത്യം|সত্য|Wahrheit|vérité
+lie 🤥|झूठ|பொய்|అబద్ధం|ಸುಳ್ಳು|നുണ|মিথ্যা|Lüge|mensonge
+entry 🚪|प्रवेश|நுழைவு|ప్రవేశం|ಪ್ರವೇಶ|പ്രവേശനം|প্রবেশ|Eingang|entrée
+exit 🏃|निकास|வெளியேறும் வழி|నిష్క్రమణ|ನಿರ್ಗಮನ|പുറത്തേക്കുള്ള വഴി|প্রস্থান|Ausgang|sortie
+north 🧭|उत्तर|வடக்கு|ఉత్తరం|ಉತ್ತರ|വടക്ക്|উত্তর|Norden|nord
+south|दक्षिण|தெற்கு|దక్షిణం|ದಕ್ಷಿಣ|തെക്ക്|দক্ষিণ|Süden|sud
+east 🌅|पूर्व|கிழக்கு|తూర్పు|ಪೂರ್ವ|കിഴക്ക്|পূর্ব|Osten|est
+west 🌇|पश्चिम|மேற்கு|పడమర|ಪಶ್ಚಿಮ|പടിഞ്ഞാറ്|পশ্চিম|Westen|ouest
+summer 🏖️|गर्मी|கோடைக்காலம்|వేసవి|ಬೇಸಿಗೆ|വേനൽക്കാലം|গ্রীষ্ম|Sommer|été
+winter ⛄|सर्दी|குளிர்காலம்|శీతాకాలం|ಚಳಿಗಾಲ|ശീതകാലം|শীত|Winter|hiver
+sunrise 🌅|सूर्योदय|சூரிய உதயம்|సూర్యోదయం|ಸೂರ್ಯೋದಯ|സൂര്യോദയം|সূর্যোদয়|Sonnenaufgang|lever du soleil
+sunset 🌇|सूर्यास्त|சூரிய அஸ்தமனம்|సూర్యాస్తమయం|ಸೂರ್ಯಾಸ್ತ|സൂര്യാസ്തമയം|সূর্যাস্ত|Sonnenuntergang|coucher du soleil
+morning 🌄|सुबह|காலை|ఉదయం|ಬೆಳಿಗ್ಗೆ|രാവിലെ|সকাল|Morgen|matin
+evening 🌆|शाम|மாலை|సాయంత్రం|ಸಂಜೆ|വൈകുന്നേരം|সন্ধ্যা|Abend|soir
+dawn 🌅|भोर|விடியல்|వేకువ|ಮುಂಜಾನೆ|പുലരി|ভোর|Morgendämmerung|aube
+dusk 🌆|साँझ|அந்தி|మునిమాపు|ಮುಸ್ಸಂಜೆ|സന്ധ്യ|গোধূলি|Abenddämmerung|crépuscule
+joy 😄|आनंद/ख़ुशी|மகிழ்ச்சி/ஆனந்தம்|ఆనందం/సంతోషం|ಆನಂದ/ಸಂತೋಷ|ആനന്ദം/സന്തോഷം|আনন্দ/খুশি|Freude/Wonne|joie/délice
+sorrow 😞|दुख/शोक|துக்கம்/துயரம்|దుఃఖం/విచారం|ದುಃಖ/ಶೋಕ|ദുഃഖം/സങ്കടം|দুঃখ/শোক|Kummer/Trauer|chagrin/peine
+hero 🦸|नायक|கதாநாயகன்|నాయకుడు|ನಾಯಕ|നായകൻ|নায়ক|Held|héros
+villain 🦹|खलनायक|வில்லன்|ప్రతినాయకుడు|ಖಳನಾಯಕ|വില്ലൻ|খলনায়ক|Schurke|méchant
+city 🏙️|शहर|நகரம்|నగరం|ನಗರ|നഗരം|শহর|Stadt|ville
+village 🛖|गाँव|கிராமம்|గ్రామం|ಹಳ್ಳಿ|ഗ്രാമം|গ্রাম|Dorf|village
+buyer 🛍️|ख़रीदार|வாங்குபவர்|కొనేవాడు|ಕೊಳ್ಳುವವನು|വാങ്ങുന്നയാൾ|ক্রেতা|Käufer|acheteur
+seller 🏪|विक्रेता|விற்பவர்|అమ్మేవాడు|ಮಾರುವವನು|വിൽക്കുന്നയാൾ|বিক্রেতা|Verkäufer|vendeur
+teacher 👩‍🏫|शिक्षक/अध्यापक|ஆசிரியர்|ఉపాధ్యాయుడు/గురువు|ಶಿಕ್ಷಕ/ಗುರು|അധ്യാപകൻ/ഗുരു|শিক্ষক/গুরু|Lehrer|professeur/enseignant
+student 🧑‍🎓|छात्र|மாணவர்|విద్యార్థి|ವಿದ್ಯಾರ್ಥಿ|വിദ്യാർത്ഥി|ছাত্র|Schüler|élève
+profit 📈|लाभ|லாபம்|లాభం|ಲಾಭ|ലാഭം|লাভ|Gewinn|bénéfice
+loss 📉|हानि|நஷ்டம்|నష్టం|ನಷ್ಟ|നഷ്ടം|ক্ষতি|Verlust|perte
+victory 🏆|जीत|வெற்றி|విజయం|ವಿಜಯ|വിജയം|জয়|Sieg|victoire
+defeat|हार|தோல்வி|ఓటమి|ಸೋಲು|പരാജയം|পরাজয়|Niederlage|défaite
+success 🎉|सफलता|வெற்றி|విజయం|ಯಶಸ್ಸು|വിജയം|সাফল্য|Erfolg|succès
+failure|असफलता|தோல்வி|వైఫల్యం|ವಿಫಲತೆ|പരാജയം|ব্যর্থতা|Misserfolg|échec
+past ⏪|अतीत|கடந்த காலம்|గతం|ಭೂತಕಾಲ|ഭൂതകാലം|অতীত|Vergangenheit|passé
+future ⏩|भविष्य|எதிர்காலம்|భవిష్యత్తు|ಭವಿಷ್ಯ|ഭാവി|ভবিষ্যৎ|Zukunft|avenir
+child 🧒|बच्चा/बालक|குழந்தை/பிள்ளை|పిల్ల/బాలుడు|ಮಗು/ಮಕ್ಕಳು|കുട്ടി|শিশু/বাচ্চা|Kind|enfant/gamin
+adult 🧑|वयस्क|பெரியவர்|పెద్దవారు|ವಯಸ್ಕ|മുതിർന്നയാൾ|প্রাপ্তবয়স্ক|Erwachsener|adulte
+host 🏠|मेज़बान|விருந்தளிப்பவர்|ఆతిథ్యమిచ్చేవారు|ಆತಿಥೇಯ|ആതിഥേയൻ|আপ্যায়ক|Gastgeber|hôte
+guest 🧳|मेहमान|விருந்தினர்|అతిథి|ಅತಿಥಿ|അതിഥി|অতিথি|Gast|invité
+head 🐶|सिर|தலை|తల|ತಲೆ|തല|মাথা|Kopf|tête
+tail 🐒|पूँछ|வால்|తోక|ಬಾಲ|വാൽ|লেজ|Schwanz|queue
+top 🔝|ऊपर/चोटी|உச்சி/சிகரம்|పైభాగం/శిఖరం|ಮೇಲ್ಭಾಗ/ಶಿಖರ|മുകൾഭാഗം/കൊടുമുടി|উপর/চূড়া|Spitze/Gipfel|sommet/cime
+bottom|तला/आधार|அடிப்பகுதி/அடித்தளம்|అడుగు/పునాది|ತಳ/ತಳಹದಿ|അടിഭാഗം/അടിത്തറ|তলা/ভিত্তি|Boden/Basis|fond/base
+front|आगे|முன்|ముందు|ಮುಂದೆ|മുൻവശം|সামনে|vorne|avant
+back|पीछे|பின்|వెనుక|ಹಿಂದೆ|പിൻവശം|পেছনে|hinten|arrière
+winner 🥇|विजेता|வெற்றியாளர்|విజేత|ವಿಜೇತ|വിജയി|বিজয়ী|Gewinner|gagnant
+loser|हारने वाला|தோற்றவர்|ఓడినవాడు|ಸೋತವನು|തോറ്റയാൾ|পরাজিত|Verlierer|perdant
+hope 🌈|आशा|நம்பிக்கை|ఆశ|ಭರವಸೆ|പ്രതീക്ഷ|আশা|Hoffnung|espoir
+despair|निराशा|விரக்தி|నిరాశ|ಹತಾಶೆ|നിരാശ|হতাশা|Verzweiflung|désespoir
+sky 🌤️|आसमान|வானம்|ఆకాశం|ಆಕಾಶ|ആകാശം|আকাশ|Himmel|ciel
+earth 🌍|धरती|பூமி|భూమి|ಭೂಮಿ|ഭൂമി|পৃথিবী|Erde|terre
+gain|लाभ|ஆதாயம்|లాభం|ಗಳಿಕೆ|നേട്ടം|লাভ|Gewinn|gain
+gift 🎁|उपहार/तोहफ़ा|பரிசு/அன்பளிப்பு|బహుమతి/కానుక|ಉಡುಗೊರೆ/ಕಾಣಿಕೆ|സമ്മാനം/ഉപഹാരം|উপহার|Geschenk/Gabe|cadeau/présent
+home 🏡|घर/मकान|வீடு/இல்லம்|ఇల్లు/గృహం|ಮನೆ/ಗೃಹ|വീട്/ഭവനം|বাড়ি/ঘর|Zuhause/Haus|foyer/maison
+road 🛣️|सड़क|சாலை/தெரு|రోడ్డు/వీధి|ರಸ್ತೆ/ಬೀದಿ|റോഡ്/തെരുവ്|রাস্তা/সড়ক|Straße/Gasse|route/rue
+path 🥾|रास्ता/मार्ग|பாதை/வழி|దారి/మార్గం|ದಾರಿ/ಮಾರ್ಗ|പാത/വഴി|পথ/রাস্তা|Weg/Pfad|chemin/sentier
+shop 🏪|दुकान|கடை|దుకాణం/అంగడి|ಅಂಗಡಿ|കട|দোকান|Laden/Geschäft|boutique/magasin
+ship 🚢|जहाज़/नाव|கப்பல்/படகு|ఓడ/పడవ|ಹಡಗು/ದೋಣಿ|കപ്പൽ/ബോട്ട്|জাহাজ/নৌকা|Schiff/Boot|navire/bateau
+bag 🎒|थैला/बोरा|பை/சாக்கு|సంచి/గోనె|ಚೀಲ/ಗೋಣಿಚೀಲ|സഞ്ചി/ചാക്ക്|থলে/বস্তা|Tasche/Sack|sac
+cup ☕|प्याला/कप|கோப்பை|కప్పు|ಬಟ್ಟಲು/ಕಪ್|കപ്പ്|পেয়ালা/কাপ|Tasse/Becher|tasse/gobelet
+stone 🪨|पत्थर/शिला|கல்/பாறை|రాయి/బండ|ಕಲ್ಲು/ಬಂಡೆ|കല്ല്/പാറ|পাথর/শিলা|Stein/Fels|pierre/roche
+sea 🌊|समुद्र/सागर|கடல்/சமுத்திரம்|సముద్రం/సాగరం|ಸಮುದ್ರ/ಸಾಗರ|കടൽ/സമുദ്രം|সমুদ্র/সাগর|Meer/Ozean|mer/océan
+forest 🌳|जंगल/वन|காடு/வனம்|అడవి/వనం|ಕಾಡು/ಅರಣ್ಯ|കാട്/വനം|বন/জঙ্গল|Wald/Dschungel|forêt/jungle
+river 🏞️|नदी/धारा|ஆறு/ஓடை|నది/ఏరు|ನದಿ/ಹೊಳೆ|നദി/പുഴ|নদী/স্রোত|Fluss/Bach|rivière/ruisseau
+bug 🐞|कीड़ा/कीट|பூச்சி|పురుగు/కీటకం|ಹುಳು/ಕೀಟ|പ്രാണി/കീടം|পোকা/কীট|Käfer/Insekt|bestiole/insecte
+rabbit 🐰|खरगोश|முயல்|కుందేలు|ಮೊಲ|മുയൽ|খরগোশ|Kaninchen/Häschen|lapin
+baby 👶|शिशु|குழந்தை/சிசு|పాప/శిశువు|ಮಗು/ಶಿಶು|കുഞ്ഞ്/ശിശു|শিশু|Baby/Säugling|bébé/nourrisson
+thief 🦝|चोर/लुटेरा|திருடன்/கொள்ளையன்|దొంగ|ಕಳ್ಳ/ದರೋಡೆಕೋರ|കള്ളൻ/കൊള്ളക്കാരൻ|চোর/ডাকাত|Dieb/Räuber|voleur/bandit
+job 💼|काम/कार्य|வேலை/பணி|పని/ఉద్యోగం|ಕೆಲಸ/ಕಾರ್ಯ|ജോലി/പണി|কাজ/চাকরি|Arbeit/Aufgabe|travail/tâche
+story 📖|कहानी/कथा|கதை|కథ|ಕಥೆ|കഥ|গল্প/কাহিনি|Geschichte/Erzählung|histoire/conte
+picture 🖼️|चित्र/तस्वीर|படம்/சித்திரம்|బొమ్మ/చిత్రం|ಚಿತ್ರ/ಪಟ|ചിത്രം/പടം|ছবি/চিত্র|Bild/Foto|image/photo
+song 🎵|गाना/धुन|பாட்டு/ராகம்|పాట/రాగం|ಹಾಡು/ರಾಗ|പാട്ട്/ഈണം|গান/সুর|Lied/Melodie|chanson/air
+sound 🔔|आवाज़/ध्वनि|ஒலி/சத்தம்|శబ్దం/ధ్వని|ಶಬ್ದ/ಧ್ವನಿ|ശബ്ദം/ഒച്ച|শব্দ/আওয়াজ|Klang/Geräusch|son/bruit
+smell 👃|गंध/महक|மணம்/வாசனை|వాసన/పరిమళం|ವಾಸನೆ/ಪರಿಮಳ|മണം/ഗന്ധം|গন্ধ/ঘ্রাণ|Geruch/Duft|odeur/senteur
+taste 👅|स्वाद/ज़ायका|சுவை/ருசி|రుచి|ರುಚಿ/ಸ್ವಾದ|രുചി/സ്വാദ്|স্বাদ|Geschmack/Aroma|goût/saveur
+edge|किनारा/सीमा|ஓரம்/எல்லை|అంచు/సరిహద్దు|ಅಂಚು/ಗಡಿ|അരിക്/അതിര്|কিনারা/সীমানা|Rand/Grenze|bord/bordure
+part 🧩|भाग/टुकड़ा|பகுதி/துண்டு|భాగం/ముక్క|ಭಾಗ/ತುಂಡು|ഭാഗം/കഷണം|অংশ/টুকরো|Teil/Stück|partie/morceau
+hole 🕳️|छेद/गड्ढा|துளை/குழி|రంధ్రం/గుంత|ತೂತು/ಗುಂಡಿ|ദ്വാരം/കുഴി|গর্ত/ফুটো|Loch/Grube|trou/fosse
+box 📦|डिब्बा/पेटी|பெட்டி|పెట్టె/డబ్బా|ಪೆಟ್ಟಿಗೆ/ಡಬ್ಬ|പെട്ടി|বাক্স/পেটি|Kiste/Kasten|boîte/caisse
+lid|ढक्कन|மூடி|మూత|ಮುಚ್ಚಳ|അടപ്പ്/മൂടി|ঢাকনা/ঢাকনি|Deckel/Abdeckung|couvercle
+rope 🪢|रस्सी/डोरी|கயிறு|తాడు|ಹಗ್ಗ/ದಾರ|കയർ/ചരട്|দড়ি/রশি|Seil/Schnur|corde/cordon
+money 💵|पैसा/नकद|பணம்/ரொக்கம்|డబ్బు/నగదు|ಹಣ/ನಗದು|പണം/കാശ്|টাকা/নগদ|Geld/Bargeld|argent/espèces
+price 🏷️|दाम/क़ीमत|விலை|ధర/వెల|ಬೆಲೆ/ದರ|വില|দাম/মূল্য|Preis/Kosten|prix/coût
+prize 🏆|इनाम/पुरस्कार|பரிசு/விருது|బహుమతి/పురస్కారం|ಬಹುಮಾನ/ಪ್ರಶಸ್ತಿ|സമ്മാനം/പുരസ്കാരം|পুরস্কার|Preis/Auszeichnung|prix/récompense
+trip 🧳|यात्रा/सफ़र|பயணம்|ప్రయాణం/యాత్ర|ಪ್ರಯಾಣ/ಪ್ರವಾಸ|യാത്ര|ভ্রমণ/যাত্রা|Ausflug/Reise|voyage/trajet
+trash 🗑️|कूड़ा/कचरा|குப்பை|చెత్త|ಕಸ|ചപ്പുചവറ്|আবর্জনা/ময়লা|Müll/Abfall|déchets/ordures
+hat 🎩|टोपी|தொப்பி|టోపీ|ಟೋಪಿ|തൊപ്പി|টুপি|Hut/Mütze|chapeau/casquette
+sofa 🛋️|सोफ़ा|சோபா|సోఫా|ಸೋಫಾ|സോഫ|সোফা|Sofa/Couch|canapé
+sum 🧮|जोड़/योग|கூட்டுத்தொகை/மொத்தம்|మొత్తం/కూడిక|ಮೊತ್ತ/ಒಟ್ಟು|തുക/ആകെ|যোগফল/মোট|Summe|somme/total
+fear 😱|डर/भय|பயம்/அச்சம்|భయం|ಭಯ/ಹೆದರಿಕೆ|പേടി/ഭയം|ভয়/আতঙ্ক|Angst/Schrecken|peur/terreur
+luck 🍀|भाग्य/क़िस्मत|அதிர்ஷ்டம்|అదృష్టం|ಅದೃಷ್ಟ/ಭಾಗ್ಯ|ഭാഗ്യം|ভাগ্য/কপাল|Glück|chance/fortune
+idea 💡|विचार|எண்ணம்/யோசனை|ఆలోచన|ವಿಚಾರ/ಯೋಚನೆ|ആശയം/ചിന്ത|ধারণা/ভাবনা|Idee/Gedanke|idée/pensée
+rule 📏|नियम/क़ानून|விதி/சட்டம்|నియమం/చట్టం|ನಿಯಮ/ಕಾನೂನು|നിയമം/ചട്ടം|নিয়ম/আইন|Regel/Gesetz|règle/loi
+reason|कारण/वजह|காரணம்|కారణం|ಕಾರಣ|കാരണം|কারণ/হেতু|Grund/Ursache|raison/cause
+error|गलती/भूल|தவறு/பிழை|తప్పు/పొరపాటు|ತಪ್ಪು/ದೋಷ|തെറ്റ്/പിശക്|ভুল/ত্রুটি|Fehler/Irrtum|erreur/faute
+middle 🎯|बीच/केंद्र|நடு/மையம்|మధ్య/కేంద్రం|ಮಧ್ಯ/ಕೇಂದ್ರ|നടു/കേന്ദ്രം|মাঝখান/কেন্দ্র|Mitte/Zentrum|milieu/centre
+coat 🧥|कोट|கோட்டு|కోటు|ಕೋಟು|കോട്ട്|কোট|Mantel/Jacke|manteau/veste
+dinner 🍛|रात का खाना|இரவு உணவு|రాత్రి భోజనం|ರಾತ್ರಿ ಊಟ|അത്താഴം|রাতের খাবার|Abendessen|dîner/souper
+@O
+in 📥|अंदर/भीतर|உள்ளே|లోపల|ಒಳಗೆ|അകത്ത്/ഉള്ളിൽ|ভেতরে|drinnen/innen|dedans/à l'intérieur
+out 📤|बाहर|வெளியே|బయట|ಹೊರಗೆ|പുറത്ത്|বাইরে|draußen|dehors
+up ⬆️|ऊपर|மேலே|పైకి|ಮೇಲೆ|മുകളിലേക്ക്|উপরে|oben|en haut
+down ⬇️|नीचे|கீழே|కిందికి|ಕೆಳಗೆ|താഴേക്ക്|নিচে|unten|en bas
+on 🔛|चालू|இயக்கத்தில்|ఆన్|ಆನ್|ഓൺ|চালু|an|allumé
+off 📴|बंद|அணைந்த|ఆఫ్|ಆಫ್|ഓഫ്|বন্ধ|aus|éteint
+yes ✅|हाँ|ஆம்|అవును|ಹೌದು|അതെ|হ্যাঁ|ja|oui
+no ❌|नहीं|இல்லை|కాదు|ಇಲ್ಲ|അല്ല|না|nein|non
+here 📍|यहाँ|இங்கே|ఇక్కడ|ಇಲ್ಲಿ|ഇവിടെ|এখানে|hier|ici
+there|वहाँ|அங்கே|అక్కడ|ಅಲ್ಲಿ|അവിടെ|ওখানে|dort|là-bas
+before ⏮️|पहले|முன்பு|ముందు|ಮೊದಲು|മുമ്പ്|আগে|vorher|avant
+after ⏭️|बाद|பிறகு|తర్వాత|ನಂತರ|ശേഷം|পরে|nachher|après
+above|ऊपर|மேலே|పైన|ಮೇಲೆ|മുകളിൽ|উপরে|über|au-dessus
+below|नीचे|கீழே|కింద|ಕೆಳಗೆ|താഴെ|নিচে|unter/unterhalb|au-dessous/sous
+inside|अंदर/भीतर|உள்ளே|లోపల|ಒಳಗೆ|അകത്ത്/ഉള്ളിൽ|ভেতরে|innen/innerhalb|à l'intérieur/dedans
+outside|बाहर|வெளியே|బయట|ಹೊರಗೆ|പുറത്ത്|বাইরে|draußen|à l'extérieur
+always|हमेशा|எப்போதும்|ఎల్లప్పుడూ|ಯಾವಾಗಲೂ|എപ്പോഴും|সবসময়|immer|toujours
+never|कभी नहीं|ஒருபோதுமில்லை|ఎప్పుడూ కాదు|ಎಂದಿಗೂ ಇಲ್ಲ|ഒരിക്കലുമില്ല|কখনোই না|nie|jamais
+often|अक्सर|அடிக்கடி|తరచుగా|ಆಗಾಗ್ಗೆ|പലപ്പോഴും|প্রায়ই|oft|souvent
+rarely|शायद ही कभी|அரிதாக|అరుదుగా|ಅಪರೂಪವಾಗಿ|അപൂർവ്വമായി|কদাচিৎ|selten|rarement
+now|अभी|இப்போது|ఇప్పుడు|ಈಗ|ഇപ്പോൾ|এখন|jetzt|maintenant
+later|बाद में|பின்னர்|తర్వాత|ಆಮೇಲೆ|പിന്നീട്|পরে|später|plus tard
+with|साथ|உடன்|తో|ಜೊತೆ|കൂടെ|সঙ্গে|mit|avec
+without|बिना|இல்லாமல்|లేకుండా|ಇಲ್ಲದೆ|ഇല്ലാതെ|ছাড়া|ohne|sans
+he 👦|वह (लड़का)|அவன்|అతను|ಅವನು|അവൻ|সে (ছেলে)|er|il
+she 👧|वह (लड़की)|அவள்|ఆమె|ಅವಳು|അവൾ|সে (মেয়ে)|sie|elle
+this 👇|यह|இது|ఇది|ಇದು|ഇത്|এটা|dieses|ceci
+that 👉|वह|அது|అది|ಅದು|അത്|ওটা|jenes|cela
+these|ये|இவை|ఇవి|ಇವು|ഇവ|এগুলো|diese|ceux-ci
+those|वे|அவை|అవి|ಅವು|അവ|ওগুলো|jene|ceux-là
+ahead|आगे|முன்னால்|ముందు|ಮುಂದೆ|മുന്നിൽ|সামনে|voraus|devant
+behind|पीछे|பின்னால்|వెనుక|ಹಿಂದೆ|പിന്നിൽ|পেছনে|hinten|derrière
+also|भी|கூட|కూడా|ಸಹ/ಕೂಡ|കൂടാതെ|ও|auch/ebenfalls|aussi/également
+maybe 🤷|शायद|ஒருவேளை|బహుశా|ಬಹುಶಃ|ഒരുപക്ഷേ|হয়তো/সম্ভবত|vielleicht|peut-être
+almost|लगभग/क़रीब-क़रीब|கிட்டத்தட்ட/ஏறக்குறைய|దాదాపు/సుమారు|ಬಹುತೇಕ/ಸುಮಾರು|ഏതാണ്ട്/മിക്കവാറും|প্রায়|fast/beinahe|presque/quasiment`;
+/* pairs, two words each. A word with no line above uses the translation of its similar word. */
+const OPP=`hot cold,big small,tall short#1,long short#2,fat thin,thick thin#2,new old,young old#2,good bad,wet dry,hard soft,easy hard#2,light heavy,light#2 dark,fast slow,full empty,clean dirty,happy sad,rich poor,high low,loud quiet,strong weak,wide narrow,deep shallow,early late,near far,right left,right#2 wrong,true false,sweet bitter,sweet sour,smooth rough,sharp blunt,brave afraid,kind cruel,polite rude,lazy active,clever foolish,wise foolish,safe unsafe,tight loose,cheap costly,alive dead,awake asleep,fresh stale,raw cooked,ripe unripe,first last,many few,more less,most least,all none,single double,modern ancient,bright dim,calm angry,public private,lucky unlucky,able unable,fair unfair,tidy messy,male female,major minor,equal unequal,healthy sick,proud humble,famous unknown,pretty ugly,warm cool,solid liquid,sunny cloudy,present absent,inner outer,upper lower,usual unusual,hungry full,simple complex,gentle rough
+open close,come go,give take,buy sell,push pull,laugh cry,sit stand,sleep wake,start stop,start end,win lose,find lose#2,float sink,rise fall,enter leave,arrive leave,add remove,build break,catch throw,lend borrow,save spend,send receive,live die,ask answer,accept refuse,allow forbid,teach learn,speak listen,help harm,lock unlock,tie untie,fold unfold,like dislike,freeze melt,hide show,grow shrink,join split,attack defend,love hate,work play,work rest,smile frown,whisper shout,lead follow,praise scold,move stay,lift drop,import export
+day night,boy girl,man woman,king queen,father mother,brother sister,uncle aunt,husband wife,friend enemy,war peace,life death,birth death,truth lie,entry exit,north south,east west,summer winter,sunrise sunset,morning evening,dawn dusk,joy sorrow,hero villain,city village,buyer seller,teacher student,profit loss,gain loss,victory defeat,success failure,past future,child adult,host guest,head tail,top bottom,front back,winner loser,hope despair,sky earth
+in out,up down,on off,yes no,here there,before after,above below,inside outside,always never,often rarely,now later,with without,he she,this that,these those,ahead behind
+huge tiny,large little,happy unhappy,begin finish,quick slow,shut open,safe risky,lovely ugly,mighty feeble,neat messy,ill healthy,reply ask,mom dad,noisy quiet,noisy silent,depart arrive,bold afraid,smart foolish,over under`;
+const SYN=`big large,big huge,small little,small tiny,happy glad,happy merry,sad unhappy,fast quick,fast rapid,fast swift,sick ill,start begin,end finish,stop halt,close shut,clever smart,pretty lovely,angry cross,rich wealthy,cold chilly,quiet silent,loud noisy,wet damp,thin slim,thin skinny,fat plump,hard tough,easy simple,brave bold,afraid scared,kind caring,strong mighty,weak feeble,old#2 aged,right#2 correct,true real,dirty filthy,clean neat,tidy neat,messy untidy,poor needy,dull boring,bad awful,good fine,great superb,empty vacant,whole entire,many several,same alike,same equal,strange odd,strange weird,funny comical,lazy idle,sleepy drowsy,tired weary,safe secure,unsafe risky,far distant,last final,fair just,gentle mild,calm serene,shiny glossy,wide broad,tasty yummy,healthy well,sweet sugary
+cry weep,cry sob,laugh giggle,shout yell,shout scream,speak talk,tell inform,look gaze,walk stroll,run jog,run dash,jump leap,jump hop,throw toss,pull tug,pull drag,push shove,lift raise,hit strike,catch grab,hold grip,give offer,choose pick,choose select,fix repair,fix mend,break smash,cut chop,cut slice,tear rip,hide conceal,show display,find locate,help assist,help aid,need require,want wish,want desire,like enjoy,love adore,hate detest,ask inquire,answer reply,answer respond,receive get,get obtain,gather collect,join connect,join link,mix blend,sleep snooze,sleep nap,rest relax,think ponder,make create,shake tremble,shine glow,fall tumble,spin twirl,fly soar,rush hurry,allow permit,allow let,rescue save#2,defend protect,steal rob,copy imitate,fight battle#2,win triumph,leave depart,arrive reach,stay remain,chase pursue,teach educate,learn study,touch feel,listen hear,smile grin
+error mistake,error fault,gift present#2,home house,road street,road lane,path trail,shop store,ship boat,bag sack,cup mug,stone rock,sea ocean,forest jungle,forest woods,river stream,bug insect,rabbit bunny,child kid,baby infant,mother mom,father dad,friend pal,friend buddy,boy lad,woman lady,teacher tutor,king ruler,thief robber,job task,job work#2,story tale,picture image,picture photo,song tune,sound noise,smell scent,smell aroma,taste flavour,top peak,bottom base,edge border,part piece,hole pit,box case,lid cover,rope cord,money cash,price cost,prize award,prize reward,trip journey,trip voyage,trash garbage,sofa couch,hat cap,coat jacket,sum total,fear terror,joy delight,luck fortune,idea thought,rule law,reason cause,war battle,enemy foe,sorrow grief,middle centre,dinner supper
+below under,above over,inside within,also too,maybe perhaps,almost nearly`;
+/* words close in meaning: only used so that a wrong choice is never "almost right" */
+const REL=`hot warm,cold cool,tall high,tall big,tall long,short#1 small,short#1 low,short#2 small,hard solid,hard#2 hard,bright light#2,bright shiny,dim dark,dim dull,dull blunt,gentle soft,gentle kind,gentle polite,near here,near in,far there,far out,in inside,in inner,inner inside,in enter,in entry,out outside,out outer,outer outside,out exit,up above,up top,up upper,up high,above top,above upper,above high,upper top,upper high,top high,top first,down below,down bottom,down lower,down low,below bottom,below lower,below low,lower bottom,lower low,bottom low,start first,front first,end last,back last,behind last,end stop,later last,start open,end close,stop close,ancient old,ancient old#2,ancient past,modern new,modern young,new fresh,new young,old stale,old old#2,young child,young small,calm quiet,calm peace,quiet gentle,war fight,war attack,fight attack,sad sorrow,joy happy,love like,hate dislike,give send,give lend,give sell,send lend,take receive,take borrow,take catch,take hold,take accept,take gather,take buy,take steal,receive accept,receive catch,receive borrow,receive gather,go leave,go exit,go walk,go move,leave exit,come arrive,come enter,enter entry,arrive enter,walk run,walk move,run move,run rush,stay stop,stay sit,stay rest,stand stop,stand stay,sleep rest,sit rest,bad cruel,bad rude,bad wrong,bad false,bad ugly,bad unfair,bad stale,bad dirty,good kind,good fair,good right#2,good great,good polite,good tasty,good pretty,great pretty,clever wise,brave strong,false lie,true truth,true right#2,false wrong,true fair,many more,many most,many all,more most,most all,few less,few least,few none,less least,least none,few small,many big,rich costly,poor cheap,all whole,whole full,all full,empty none,strange unusual,strange unknown,unusual unknown,usual same,usual simple,simple easy,complex hard#2,complex hard,major big,minor small,major great,laugh smile,cry frown,shout scold,shout speak,speak tell,speak ask,speak whisper,help defend,help rescue,defend rescue,help save,rescue save,harm attack,harm break,harm hit,attack hit,fight hit,add join,add mix,add gather,join mix,join gather,join tie,remove split,remove take,build make,build fix,fix make,break cut,break tear,break split,cut tear,cut split,tear split,hide lock,hide close,lock close,lock tie,close tie,close fold,show open,open unfold,open untie,open unlock,untie unlock,untie unfold,unfold show,teach tell,teach show,teach lead,learn listen,learn think,learn find,hit push,hit throw,lift rise,rise grow,rise wake,rise stand,drop fall,drop sink,fall sink,drop throw,fall lose,float fly,throw push,hold catch,hold stay,refuse forbid,refuse stop,forbid stop,refuse dislike,accept allow,accept like,want need,want like,touch hold,touch hit,hero winner,villain thief,villain enemy,victory success,victory winner,victory profit,victory gain,success profit,success gain,success luck,profit gain,defeat failure,defeat loss,failure loss,defeat loser,failure loser,error failure,error loss,road path,river sea,bag box,song sound,smell taste,money price,money profit,money prize,prize gift,prize victory,fear sorrow,fear despair,sorrow despair,joy hope,joy success,child baby,child boy,child girl,child student,baby boy,baby girl,adult man,adult woman,adult father,adult mother,man father,man husband,man boy,man king,man uncle,man brother,man male,boy brother,boy male,woman mother,woman wife,woman girl,woman queen,woman aunt,woman sister,woman female,girl sister,girl female,uncle brother,aunt sister,morning dawn,morning sunrise,morning day,dawn sunrise,dawn day,sunrise day,evening dusk,evening sunset,evening night,dusk sunset,dusk night,sunset night,birth life,birth child,birth baby,birth dawn,head top,head front,tail back,tail bottom,absent off,present here,present in,absent out,absent there,tired sleepy,tired weak,tired lazy,tired sick,weak sick,asleep sleepy,asleep dead,asleep tired,strong healthy,healthy active,healthy fresh,active fast,active awake,active alive,alive awake,slow lazy,slow dull,sharp clever,bright clever,bright sunny,sunny warm,sunny hot,sunny clean,cloudy dark,cloudy dim,clean fresh,dirty rough,ripe cooked,raw unripe,raw fresh,wide big,wide long,narrow thin,narrow thin#2,narrow tight,narrow small,thin thin#2,thin small,thick fat,thick big,thick wide,thick heavy,fat big,fat heavy,fat wide,heavy big,heavy hard#2,light small,light soft,light thin,light easy,light#2 light,light#2 day,dark night,deep low,shallow low,humble polite,humble gentle,equal fair,cruel rude,cruel angry,rude angry,rude rough,rude dirty,cruel rough,kind polite,kind fair,famous great,famous proud,lucky happy,unlucky sad,unlucky poor,hungry poor,hungry empty,wet liquid,dry solid,loose soft,loose wide,able strong,able clever,unable weak,smooth soft,smooth shiny,rough hard,early before,early first,early ahead,early now,late after,late later,late behind,late slow,before past,before ahead,before front,after later,after behind,after future,later future,now here,now present,ahead front,behind back,past old,ahead first,ahead future,behind past,back past,front future,always often,never rarely,always yes,no never,no off,yes on,with also,this these,that those,this here,that there,these here,those there,he man,he boy,she woman,she girl,he male,she female,no refuse,yes accept,sweet tasty,sweet good,bitter sour,public open,private close,safe calm,safe lucky,unsafe sick,unsafe bad,start go,stop rest,win find,win rise,lose fall,save hold,save gather,spend give,spend sell,spend lose#2,live grow,live stay,die end,die stop,die sleep,ask want,answer tell,answer speak,answer give,play laugh,work make,work build,follow chase,follow learn,follow copy,lead teach,praise like,praise love,scold hate,move shake,move push,move pull,push throw,pull lift,import buy,import receive,export sell,export send,melt drop,melt mix,freeze stop,shrink melt,sky top,earth bottom,peace joy,peace friend,death end,life hope,host friend,guest friend,teacher adult,buyer guest,seller host,king hero,king head,king father,queen mother,top edge,bottom edge,edge end,part single,hole empty,job success,funny happy,funny strange,great big,great strong,great proud,proud brave,humble quiet,costly great,cheap bad,same usual,few rarely,many often,loud angry,quiet asleep,quiet slow,calm kind,calm slow,calm asleep,wise old#2,foolish unlucky,foolish bad,foolish wrong,fresh cool,raw stale,look find,look show,think find,choose take,choose want,choose like,give help,copy make,spin shake,shake fear,shine smile,shine show,fly rise,fly jump,jump rise,jump run,rush push,steal take,steal hide,near ahead,on up,off down,love want`;
+
+const LEX={};{let g='';for(const l of WORDS.trim().split('\n')){if(l[0]==='@'){g=l[1];continue}
+  const p=l.split('|'),[k,em]=p[0].split(' ');LEX[k]={g,em:em||'',t:p.slice(1).map(x=>x.split('/'))}}}
+const list=s=>s.trim().split(/[,\n]/).map(x=>x.split(' '));
+const PAIRS={opp:list(OPP),syn:list(SYN)};
+const BASE={};for(const [a,b] of PAIRS.syn)if(!LEX[b]&&!BASE[b])BASE[b]=a;
+const root=w=>LEX[w]?w:LEX[BASE[w]]?BASE[w]:BASE[BASE[w]];
+const en=w=>w.split('#')[0];
+const tr=(w,k)=>{if(k==='en')return en(w);const y=LEX[root(w)].t[EXTRA.indexOf(k)];return LEX[w]?y[0]:y[1]||y[0]};
+const emo=w=>LEX[root(w)].em,grp=w=>LEX[root(w)].g;
+const ALL=[...new Set([...PAIRS.opp,...PAIRS.syn].flat())];
+const link=ps=>{const m={};for(const [a,b] of ps){(m[a]=m[a]||new Set).add(b);(m[b]=m[b]||new Set).add(a)}return m};
+const Lo=link(PAIRS.opp),Ls=link(PAIRS.syn),Lr=link(list(REL)),nb=(m,w)=>[...(m[w]||[])];
+const senses=w=>ALL.filter(x=>en(x)===en(w));
+/* everything that means about the same as these words */
+function family(ws){const s=new Set(ws),q=[...ws];while(q.length)for(const x of nb(Ls,q.pop()))if(!s.has(x)){s.add(x);q.push(x)}return s}
+function around(ws){const f=family(ws);for(const x of [...f])for(const y of nb(Lr,x))for(const z of family([y]))f.add(z);return f}
+const memo={};
+/* words that could also be a right answer for w, so they are never offered as wrong choices */
+function near(kind,w){const id=kind+w;if(memo[id])return memo[id];const me=senses(w);let r;
+  if(kind==='syn')r=around(me);
+  else r=around([...family(me)].flatMap(x=>nb(Lo,x)));
+  const n=new Set([...r].map(en));n.add(en(w));return memo[id]=n}
+const LENS=[['3','2–3'],['4','4'],['5','5'],['6','6'],['7','7'],['all','All']];
+const fits=(w,L)=>{const n=en(w).length;return L==='all'||n===+L||L==='3'&&n<3};
+
+const G={mode:'opp',t:0};
+/* ================= STATE ================= */
+const STORE='dk_wordpairs_v1';
+let S={sound:true,langs:EXTRA.slice(),langsChosen:false,help:'',len:'3',level:'easy',count:10,pos:{},best:{}};
+let had=false;
+try{const s=JSON.parse(localStorage.getItem(STORE)||'null');if(s){S=Object.assign(S,s);had=true}}catch(e){}
+/* first visit: start from the languages already picked in another Dear Kids app */
+if(!had)for(const key of ['dk_colors_v1','dk_calendar_v1','numbers-app-v1'])try{const n=JSON.parse(localStorage.getItem(key)||'null');if(n&&n.langsChosen&&Array.isArray(n.langs)){S.langs=n.langs;S.langsChosen=true;break}}catch(e){}
+S.langs=EXTRA.filter(k=>(Array.isArray(S.langs)?S.langs:EXTRA).includes(k));
+if(!had)S.help=S.langs[0]||'';
+const active=()=>['en',...S.langs];
+function fixLang(){if(S.help&&!S.langs.includes(S.help))S.help=S.langs[0]||''}
+fixLang();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+
+/* ================= SOUND ================= */
+let voices=[];function loadVoices(){try{voices=speechSynthesis.getVoices()}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+const voiceFor=k=>{const L=W[k].speech.toLowerCase(),f=v=>v.lang.replace('_','-').toLowerCase();return voices.find(v=>f(v)===L)||voices.find(v=>f(v).split('-')[0]===k)};
+const canHear=k=>S.sound&&!!voiceFor(k);
+const warned={};let tok=0;
+/* parts: [[text,lang],...] spoken one after another. cb(i) runs as each part starts. */
+function say(parts,onend,cb){
+  const my=++tok;try{speechSynthesis.cancel()}catch(e){}
+  let i=-1;
+  const step=()=>{if(my!==tok)return;i++;if(i>=parts.length){onend&&onend();return}
+    cb&&cb(i);const [t,k]=parts[i];const v=voiceFor(k);
+    if(!S.sound||!v){
+      if(S.sound&&voices.length&&!warned[k]){warned[k]=1;msg(`No ${W[k].tag} voice on this phone. You can add one in the phone's text-to-speech settings.`)}
+      setTimeout(step,900);return}
+    let d=false;const fin=()=>{if(!d){d=true;clearTimeout(tm);setTimeout(step,120)}};
+    const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.85;u.onend=fin;u.onerror=fin;
+    const tm=setTimeout(fin,2500+t.length*130);
+    try{speechSynthesis.speak(u)}catch(e){fin()}};
+  step();
+}
+function hush(){tok++;try{speechSynthesis.cancel()}catch(e){}}
+let AC=null;
+function tone(seq){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime;seq.forEach(([f,d,s])=>{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.setValueAtTime(.0001,t+s);g.gain.exponentialRampToValueAtTime(.16,t+s+.02);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(AC.destination);o.start(t+s);o.stop(t+s+d+.05)})}catch(e){}}
+const ok=()=>tone([[660,.18,0],[880,.18,.12],[1175,.3,.24]]),no=()=>tone([[240,.25,0],[200,.3,.15]]);
+function pop(em){const t=$('toast');t.textContent=em;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),650)}
+function msg(t){const e=document.createElement('div');e.className='msg';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
+
+
+/* ================= SCREENS ================= */
+const SC=['home','langs','learn','setup','play','done'];
+let cur='home',auto=false;
+function stopAll(){hush();auto=false;clearTimeout(G.t);$('lnAuto').textContent='▶️ Play all'}
+function draw(n){stopAll();SC.forEach(x=>$('s-'+x).classList.toggle('hidden',x!==n));cur=n;scrollTo(0,0);if(n==='home')home()}
+/* the phone's own back button also returns to the Word Pairs menu */
+function show(n){
+  if(n==='home'&&cur!=='home'){if(history.state&&history.state.in){history.back();return}}
+  else if(cur==='home'&&n!=='home'){try{history.pushState({in:1},'')}catch(e){}}
+  draw(n)}
+addEventListener('popstate',()=>{if(cur!=='home')draw('home')});
+if(history.state&&history.state.in)try{history.replaceState(null,'')}catch(e){}
+['backBtn','homeBtn'].forEach(id=>$(id).addEventListener('click',e=>{if(cur!=='home'){e.preventDefault();show('home')}}));
+const sndIcon=()=>$('soundBtn').firstChild.textContent=S.sound?'🔊':'🔇';
+$('soundBtn').onclick=()=>{S.sound=!S.sound;if(!S.sound)hush();save();sndIcon()};sndIcon();
+function home(){
+  $('langSummary').textContent=active().map(k=>W[k].name).join(' · ');
+  document.querySelectorAll('[data-st]').forEach(e=>e.textContent='⭐'.repeat(S.best[e.dataset.st]||0));
+}
+let after=null;
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+  const g=b.dataset.go;
+  if(g!=='langs'&&!S.langsChosen){after=g;open_('langs')}else{after=null;open_(g)}});
+function open_(g){
+  if(g==='langs'){show('langs');langs()}
+  else if(g==='lopp'||g==='lsyn'){show('learn');learn(g.slice(1))}
+  else{G.mode=g;show('setup');setup()}
+}
+function langs(){
+  $('lgrid').innerHTML=KEYS.map(k=>`<button class="ltile${active().includes(k)?' on':''}" data-k="${k}" aria-pressed="${active().includes(k)}"><span class="ch" style="color:var(--${k})">${W[k].a}</span><span class="nm">${W[k].name}</span>${k==='en'?'':`<span class="tg">${W[k].tag}</span>`}</button>`).join('');
+  $('lgrid').querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='en')return;
+    const on=S.langs.includes(k);S.langs=EXTRA.filter(x=>x===k?!on:S.langs.includes(x));if(!on&&!S.help)S.help=k;fixLang();save();langs();if(!on)say([[tr('happy',k),k]])});
+}
+$('langsOk').onclick=()=>{S.langsChosen=true;save();if(after){const g=after;after=null;open_(g)}else show('home')};
+
+/* ================= A PAIR: English on top, every chosen language below, one word on each side ================= */
+const side=(w,c)=>`<button class="side ${c}" data-k="en" data-w="${w}">${emo(w)?`<span class="em">${emo(w)}</span>`:''}<span class="nm">${en(w)}</span></button>`;
+function pairHTML(kind,a,b){
+  return `<div class="${kind}"><div class="pc">${side(a,'a')}<span class="mid">${kind==='opp'?'↔':'='}</span>${side(b,'b')}</div>
+  <div class="rows">${S.langs.map(k=>{const x=tr(a,k),y=tr(b,k);
+    return `<button class="lr" data-k="${k}" style="--lc:var(--${k})"><span class="t">${x}</span><span class="g">${W[k].name}</span><span class="t">${y}</span></button>`}).join('')}</div></div>`}
+const parts=(a,b,k)=>{const x=tr(a,k),y=tr(b,k);return x===y?[[x,k]]:[[x,k],[y,k]]};
+function bindPair(root,a,b,before){
+  root.querySelectorAll('.side').forEach(e=>e.onclick=()=>{before&&before();say([[en(e.dataset.w),'en']])});
+  root.querySelectorAll('.lr').forEach(e=>e.onclick=()=>{before&&before();say(parts(a,b,e.dataset.k),()=>glow(root),()=>glow(root,e.dataset.k))});
+  squeeze(root)}
+function glow(root,k){root.querySelectorAll('.lr,.side').forEach(e=>e.classList.toggle('now',e.dataset.k===k))}
+/* shrink a long word until it stays on one line in its box */
+function shrink(e,max,min=9){let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>max(e)&&z>min)e.style.fontSize=(--z)+'px'}
+function squeeze(root){root.querySelectorAll('.lr .t').forEach(e=>shrink(e,e=>e.clientWidth));root.querySelectorAll('.side .nm').forEach(e=>shrink(e,e=>e.parentNode.clientWidth-4))}
+/* rows share the height that is left, so all languages fit without scrolling */
+function rowH(root,below){const r=root.querySelector('.rows'),n=S.langs.length;if(!r||!n)return;
+  r.style.setProperty('--rh','10px');const free=innerHeight-r.getBoundingClientRect().top-scrollY-below,gap=parseFloat(getComputedStyle(r).rowGap)||4;
+  r.style.setProperty('--rh',Math.max(25,Math.min(50,Math.floor(free/n-gap)))+'px')}
+
+/* ================= LEARN ================= */
+let L={kind:'opp',ps:[],i:0};
+const posKey=()=>L.kind+S.len;
+function learn(kind){L.kind=kind;
+  $('lnLen').innerHTML=LENS.map(([v,l])=>`<button class="chip${v===S.len?' on':''}" data-v="${v}">${l}</button>`).join('');
+  $('lnLen').querySelectorAll('button').forEach(b=>b.onclick=()=>{stopAuto();S.len=b.dataset.v;save();learn(kind)});
+  L.ps=PAIRS[kind].filter(p=>p.some(w=>fits(w,S.len))).map(([a,b])=>fits(a,S.len)?[a,b]:[b,a]);
+  L.i=Math.min(S.pos[posKey()]||0,L.ps.length-1);card(false)}
+function card(talk,onend){
+  const [a,b]=L.ps[L.i],B=$('lnCard');S.pos[posKey()]=L.i;save();
+  B.innerHTML=pairHTML(L.kind,a,b);rowH(B,94);bindPair(B,a,b,stopAuto);
+  $('lnCnt').textContent=`${L.i+1} of ${L.ps.length} ${L.kind==='opp'?'opposites':'similar words'}`;
+  if(talk){const ps=active().flatMap(k=>parts(a,b,k));say(ps,()=>{glow(B);onend&&onend()},n=>glow(B,ps[n][1]))}
+}
+function stopAuto(){if(auto){auto=false;hush();$('lnAuto').textContent='▶️ Play all'}}
+const move=d=>{stopAuto();L.i=mod(L.i+d,L.ps.length);card(true)};
+$('lnPrev').onclick=()=>move(-1);$('lnNext').onclick=()=>move(1);
+$('lnAuto').onclick=()=>{
+  if(auto){stopAuto();return}
+  auto=true;$('lnAuto').textContent='⏹️ Stop';let first=true;
+  const step=()=>{if(!auto||cur!=='learn')return;if(!first){if(L.i>=L.ps.length-1){L.i=0;stopAuto();card(false);return}L.i++}first=false;
+    card(true,()=>setTimeout(step,500))};step()};
+
+/* ================= GAMES ================= */
+const TITLE={opp:'↔️ Find the opposite',syn:'🤝 Find the similar word',same:'⚖️ Similar or opposite?',mix:'🎲 Mix quiz'};
+const LV=[['easy','🙂 Easy'],['medium','😎 Medium'],['hard','🦁 Hard']];
+const pk={easy:'3 choices, with pictures and the helper language.',medium:'4 choices. Only the question has a helper word.',hard:'6 choices, English only. '};
+const NOTE={opp:{...pk,hard:pk.hard+'Watch out for similar words!'},syn:{...pk,easy:'3 choices, with the helper language.',hard:pk.hard+'Watch out for opposites!'},
+ same:{easy:'Two words, with the helper language.',medium:'Two words in English only.',hard:'Similar, opposite, or neither?'},
+ mix:{...pk,easy:'All 3 games mixed, with helper words.',medium:'All 3 games mixed, less help.',hard:'All 3 games mixed, English only, with tricky choices.'}};
+function chips(id,opts,val,set){$(id).innerHTML=opts.map(([v,l])=>`<button class="chip${v===val?' on':''}" data-v="${v}">${l}</button>`).join('');
+  $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{set(b.dataset.v);save();setup()})}
+function setup(){
+  $('suTitle').textContent=TITLE[G.mode];
+  chips('suLen',LENS,S.len,v=>S.len=v);
+  chips('suLang',S.langs.map(k=>[k,W[k].name]).concat([['','None']]),S.help,v=>S.help=v);
+  $('suLangBox').classList.toggle('hidden',!S.langs.length);
+  chips('suLevel',LV,S.level,v=>S.level=v);$('suNote').textContent=NOTE[G.mode][S.level];
+  chips('suCount',[[10,'10'],[20,'20'],[30,'30']],S.count,v=>S.count=+v);
+}
+$('suGo').onclick=start;
+/* asked word first: it has the chosen number of letters. Every pair is used once before any comes again. */
+function supply(kind){
+  const all=PAIRS[kind].flatMap(([a,b])=>[[a,b],[b,a]]).filter(p=>fits(p[0],S.len));let bag=[];
+  return ()=>{if(!bag.length){const seen=new Set,later=[];for(const p of shuffle(all)){const id=[...p].sort().join();(seen.has(id)?later:bag).push(p);seen.add(id)}bag=later.concat(bag)}return bag.pop()}}
+function start(){
+  const src={opp:supply('opp'),syn:supply('syn')};G.i=0;G.score=0;G.deck=[];let bag=[];
+  const draws=m=>{if(m!=='same')return {m,p:src[m]()};
+    if(!bag.length)bag=shuffle(S.level==='hard'?['opp','syn','no']:['opp','syn']);
+    const r=bag.pop(),p=src[r==='no'?pick(['opp','syn']):r]();
+    if(r==='no')return {m,r,p:[p[0],pick(wrongs(p[0],p[1],'both',1))]};return {m,r,p}};
+  let kinds=[];
+  for(let i=0;i<S.count;i++){if(!kinds.length)kinds=G.mode==='mix'?shuffle(['opp','syn','same']):[G.mode];G.deck.push(draws(kinds.pop()))}
+  show('play');
+  $('lvbar').innerHTML=LV.map(([v,l])=>`<button class="${v===S.level?'on':''}" data-v="${v}">${l}</button>`).join('');
+  $('lvbar').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.v!==S.level){S.level=b.dataset.v;save();hush();start()}});
+  round();
+}
+/* similar words share one picture, so pictures are left out where they would give the answer away */
+/* wrong choices: same kind of word, about the same length, never near the right answer */
+function wrongs(w,ans,kind,n){
+  const no=new Set([...(kind!=='syn'?near('opp',w):[]),...(kind!=='opp'?near('syn',w):[]),...family([ans])].map(en));no.add(en(w));no.add(en(ans));
+  const used=new Set,out=[],len=en(ans).length,g=grp(ans);
+  const same=(x,y)=>EXTRA.some(k=>tr(x,k)===tr(y,k));
+  const pool=shuffle(ALL.filter(x=>!no.has(en(x))&&!same(x,ans)&&(kind==='opp'||!same(x,w)))).map(x=>[x,(grp(x)===g?0:10)+Math.max(0,Math.abs(en(x).length-len)-1)]).sort((a,b)=>a[1]-b[1]);
+  if(S.level==='hard'&&n>1){const t=shuffle(nb(kind==='opp'?Ls:Lo,w)).filter(x=>!no.has(en(x))).slice(0,2);t.forEach(x=>{if(!used.has(en(x))){used.add(en(x));out.push(x)}})}
+  for(const [x] of pool){if(out.length>=n)break;if(!used.has(en(x))&&!out.some(y=>family([y]).has(x))){used.add(en(x));out.push(x)}}
+  return out}
+function progress(p){$('prog').style.width=(p/G.deck.length*100)+'%';$('cnt').textContent=Math.min(G.i+1,G.deck.length)+'/'+G.deck.length}
+function round(){
+  if(G.i>=G.deck.length){const r=G.score/G.deck.length;return finish(r>=.9?3:r>=.6?2:1,`${G.score} / ${G.deck.length}`)}
+  clearTimeout(G.t);const q=G.q=G.deck[G.i];q.miss=0;q.done=false;progress(G.i);$('nextBtn').classList.add('hidden');$('prompt').classList.remove('hidden');
+  q.m==='same'?rSame(q):rFind(q)}
+function ask(html,em,ps){$('pPt').innerHTML=html;$('pEm').textContent=em;G.say=ps;say(ps)}
+$('pSay').onclick=()=>G.say&&say(G.say);
+$('nextBtn').onclick=()=>{hush();G.i++;round()};
+const helpW=w=>S.help?`<span class="hw">${tr(w,S.help)}</span>`:'';
+function fitOpts(){$('stage').querySelectorAll('.opt .nm,.opt .hw').forEach(e=>{const o=e.closest('.opt');let z=parseFloat(getComputedStyle(e).fontSize);while(e.offsetWidth>o.clientWidth-(o.parentNode.classList.contains('row1')?70:8)&&z>10)e.style.fontSize=(--z)+'px'})}
+function rFind(q){
+  const [w,a]=q.p,l=S.level,opts=shuffle([a,...wrongs(w,a,q.m,l==='easy'?2:l==='medium'?3:5)]);q.opts=opts;
+  const t=q.m==='opp'?'What is the opposite of':'Which word is similar to';
+  $('stage').innerHTML=`<div class="opts${l==='easy'?' row1':''}" style="grid-template-columns:repeat(${l==='easy'?1:2},minmax(0,1fr))">${opts.map((x,i)=>`<button class="opt${l==='easy'?'':' words-only'}" data-i="${i}">${l==='easy'?(emo(x)&&q.m==='opp'?`<span class="em">${emo(x)}</span>`:'')+`<span class="c"><span class="nm">${en(x)}</span>${helpW(x)}</span>`:`<span class="nm">${en(x)}</span>`}</button>`).join('')}</div>`;
+  fitOpts();
+  $('stage').querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,b,opts[b.dataset.i]===a,opts.indexOf(a),[[en(opts[b.dataset.i]),'en']]));
+  ask(`<small>${t}</small><span class="qw">${en(w)}</span>${l!=='hard'&&S.help?`<span class="qh">${tr(w,S.help)}</span>`:''}`,l==='hard'?'':emo(w),[[`${t} ${en(w)}?`,'en']]);
+}
+const SAME=[['syn','🤝','Similar'],['opp','↔️','Opposite'],['no','🚫','Neither']];
+function rSame(q){
+  const [a,b]=q.p,l=S.level,easy=l==='easy',s=(w,c)=>`<div class="side ${c}"><span class="nm">${en(w)}</span>${easy?helpW(w):''}</div>`;
+  const o=l==='hard'?SAME:SAME.slice(0,2);
+  $('stage').innerHTML=`<div class="pc two">${s(a,'a')}<span class="mid">?</span>${s(b,'a')}</div><div class="opts" style="grid-template-columns:repeat(${o.length},minmax(0,1fr))">${o.map(([v,e,t],i)=>`<button class="opt" data-i="${i}"><span class="em">${e}</span><span class="nm">${t}</span></button>`).join('')}</div>`;
+  squeeze($('stage'));$('stage').querySelectorAll('.side .hw').forEach(e=>shrink(e,e=>e.parentNode.clientWidth-4));fitOpts();
+  $('stage').querySelectorAll('.opt').forEach(x=>x.onclick=()=>answer(q,x,o[x.dataset.i][0]===q.r,o.findIndex(y=>y[0]===q.r),[[o[x.dataset.i][2],'en']]));
+  ask(`<small>Look at the two words</small>${l==='hard'?'Similar, opposite or neither?':'Similar or opposite?'}`,'',[[en(a),'en'],[en(b),'en'],[l==='hard'?'Similar, opposite, or neither?':'Similar, or opposite?','en']]);
+}
+function answer(q,b,right,ri,word){
+  if(q.done)return;
+  if(!right){q.miss++;no();b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');say(word);
+    if(q.miss>=(S.level==='easy'?1:2))$('stage').querySelector(`[data-i="${ri}"].opt`).classList.add('blink');return}
+  q.done=true;if(!q.miss)G.score++;$('stage').querySelectorAll('.opt').forEach(x=>x.classList.remove('blink'));b.classList.add('ok');
+  ok();pop(q.miss?'👍':'🌟');progress(G.i+1);G.t=setTimeout(()=>reveal(q),750)}
+/* after the answer: both words in every chosen language */
+function reveal(q){
+  if(G.q!==q||cur!=='play')return;const [a,b]=q.p,kind=q.m==='same'?q.r:q.m,X=$('stage');$('prompt').classList.add('hidden');
+  X.innerHTML=`<div class="reveal"><p class="tagline">${kind==='opp'?'↔️ Opposites!':kind==='syn'?'🤝 Similar words!':'🚫 Not similar, not opposite'}</p>${pairHTML(kind==='no'?'opp':kind,a,b)}</div>`;
+  if(kind==='no')X.querySelector('.mid').textContent='·';
+  $('nextBtn').classList.remove('hidden');rowH(X,$('nextBtn').parentNode.offsetHeight+22);bindPair(X,a,b);
+  const ps=[...parts(a,b,'en'),...(S.help?parts(a,b,S.help):[])];say(ps,()=>glow(X),n=>glow(X,ps[n][1]))}
+function finish(st,score){
+  if(st>(S.best[G.mode]||0)){S.best[G.mode]=st;save()}
+  draw('done');$('dStars').textContent='⭐'.repeat(st)+'☆'.repeat(3-st);$('dScore').textContent=score;
+  $('dEm').textContent=['🌟','🎉','🏆'][st-1];const m=['Good try! Play again!','Great job!','Word champion!'][st-1];$('dMsg').textContent=m;ok();say([[m,'en']]);
+}
+$('againBtn').onclick=start;$('doneHome').onclick=()=>show('home');
+home();
+</script>
+</body>
+</html>
